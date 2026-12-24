@@ -34,7 +34,7 @@ const COLLECTIONS: CollectionMeta[] = [
       'Los clásicos infalibles y modernos que funcionan para la oficina, salir o regalar.',
     cta: 'Explorar diseñador',
     featuredId: '3348901368247', // Dior Sauvage
-    bgClass: 'bg-[#EEF1F6]',
+    bgClass: 'bg-[#F5F3EE]',
   },
   {
     category: 'Nicho',
@@ -107,7 +107,7 @@ export function CollectionsShowcase({
                     </p>
                   </div>
 
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#202B50] group-hover:text-[#8D6F3F] transition-colors">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#151E38] group-hover:text-[#8D6F3F] transition-colors">
                     <span>{col.cta}</span>
                     <ArrowRight
                       className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
@@ -166,7 +166,7 @@ export function CollectionsShowcase({
               <button
                 type="button"
                 onClick={onOpenBrands}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#202B50] hover:bg-[#151E38] text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#151E38] hover:bg-[#151E38]/90/90 text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer"
               >
                 <span>Ver nuestras marcas</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

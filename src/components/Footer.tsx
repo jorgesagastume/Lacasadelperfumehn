@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-[#0E1529] border-t border-white/10 text-white">
+    <footer className="bg-[#151E38] border-t border-[#C4AD80]/25 text-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
           <div className="md:col-span-5 flex flex-col items-start gap-3">

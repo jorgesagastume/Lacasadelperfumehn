@@ -254,7 +254,7 @@ export function BrandsPage({
               <a
                 href="/marcas"
                 onClick={handleBackToBrands}
-                className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full hover:bg-[#151E38] transition-colors"
+                className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full hover:bg-[#151E38]/90/90 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ver todas las marcas</span>
@@ -274,7 +274,7 @@ export function BrandsPage({
             <a
               href="/marcas"
               onClick={handleBackToBrands}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#202B50] hover:text-[#8D6F3F] transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#151E38] hover:text-[#8D6F3F] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Nuestras marcas</span>
@@ -311,7 +311,7 @@ export function BrandsPage({
                   </div>
 
                   <div className="md:self-end shrink-0">
-                    <span className="inline-flex items-center px-4 py-2 rounded-full bg-[#FAF9F6] border border-[#E6E2DA] text-xs font-semibold text-[#202B50] tabular-nums">
+                    <span className="inline-flex items-center px-4 py-2 rounded-full bg-[#FAF9F6] border border-[#E6E2DA] text-xs font-semibold text-[#151E38] tabular-nums">
                       {totalCount} {totalCount === 1 ? 'fragancia disponible' : 'fragancias disponibles'}
                     </span>
                   </div>
@@ -336,8 +336,8 @@ export function BrandsPage({
                             onClick={() => setGenderFilter(g)}
                             className={`px-4 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               active
-                                ? 'bg-[#202B50] text-white border-[#202B50]'
-                                : 'bg-[#FAF9F6] text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
+                                ? 'bg-[#151E38] text-white border-[#151E38]'
+                                : 'bg-[#FAF9F6] text-[#151E38] border-[#E2E0DC] hover:border-[#151E38]/45'
                             }`}
                           >
                             {g}
@@ -351,7 +351,7 @@ export function BrandsPage({
                         value={priceRange}
                         onChange={(e) => setPriceRange(e.target.value as PriceRangeId)}
                         aria-label="Filtrar por precio"
-                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
                       >
                         {PRICE_RANGES.map((range) => (
                           <option key={range.id} value={range.id}>
@@ -364,7 +364,7 @@ export function BrandsPage({
                         value={availability}
                         onChange={(e) => setAvailability(e.target.value as AvailabilityFilter)}
                         aria-label="Filtrar por disponibilidad"
-                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
                       >
                         <option value="all">Disponibilidad: Todas</option>
                         <option value="available">En catálogo para pedido</option>
@@ -374,7 +374,7 @@ export function BrandsPage({
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as SortOption)}
                         aria-label="Ordenar productos"
-                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
                       >
                         <option value="featured">Ordenar: Popularidad</option>
                         <option value="price-asc">Precio: menor a mayor</option>
@@ -425,7 +425,7 @@ export function BrandsPage({
                       setAvailability('all');
                       setSortBy('featured');
                     }}
-                    className="mt-5 px-5 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full cursor-pointer"
+                    className="mt-5 px-5 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full cursor-pointer"
                   >
                     Ver todas las de {selectedBrand.name}
                   </button>
@@ -492,8 +492,8 @@ export function BrandsPage({
                     }}
                     className={`px-4 py-2 text-xs sm:text-[13px] font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#202B50] text-white border-[#202B50]'
-                        : 'bg-[#FAF9F6] text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
+                        ? 'bg-[#151E38] text-white border-[#151E38]'
+                        : 'bg-[#FAF9F6] text-[#151E38] border-[#E2E0DC] hover:border-[#151E38]/45'
                     }`}
                   >
                     {item}
@@ -520,14 +520,14 @@ export function BrandsPage({
                   }}
                   placeholder="Buscar marca por nombre..."
                   aria-label="Buscar marca por nombre"
-                  className="w-full h-11 pl-11 pr-9 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-sm text-[#21263A] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
+                  className="w-full h-11 pl-11 pr-9 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-sm text-[#151E38] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Limpiar búsqueda"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#202B50] rounded-full cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#151E38] rounded-full cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -560,7 +560,7 @@ export function BrandsPage({
                 onClick={() => setActiveLetter('Todas')}
                 className={`px-3 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                   activeLetter === 'Todas'
-                    ? 'bg-[#202B50] text-white'
+                    ? 'bg-[#151E38] text-white'
                     : 'text-[#585D6E] hover:bg-[#F2EFE9] hover:text-[#151E38]'
                 }`}
               >
@@ -578,9 +578,9 @@ export function BrandsPage({
                     aria-pressed={selected}
                     className={`w-8 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors ${
                       selected
-                        ? 'bg-[#202B50] text-white cursor-pointer'
+                        ? 'bg-[#151E38] text-white cursor-pointer'
                         : enabled
-                          ? 'text-[#202B50] hover:bg-[#F2EFE9] cursor-pointer'
+                          ? 'text-[#151E38] hover:bg-[#F2EFE9] cursor-pointer'
                           : 'text-[#6B7080]/30 cursor-not-allowed'
                     }`}
                   >
@@ -608,7 +608,7 @@ export function BrandsPage({
                 setQuery('');
                 setActiveLetter('Todas');
               }}
-              className="mt-5 px-5 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full hover:bg-[#151E38] transition-colors cursor-pointer"
+              className="mt-5 px-5 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full hover:bg-[#151E38]/90/90 transition-colors cursor-pointer"
             >
               Ver todas las marcas
             </button>
@@ -676,7 +676,7 @@ export function BrandsPage({
                               ))}
                             </div>
 
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#202B50] group-hover:text-[#8D6F3F] transition-colors whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#151E38] group-hover:text-[#8D6F3F] transition-colors whitespace-nowrap">
                               <span>Explorar</span>
                               <ArrowRight
                                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

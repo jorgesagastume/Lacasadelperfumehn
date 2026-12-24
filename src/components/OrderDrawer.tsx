@@ -112,7 +112,7 @@ export function OrderDrawer({
           <div>
             <h2
               id="order-drawer-title"
-              className="text-xl font-semibold tracking-[-0.02em] text-[#202B50]"
+              className="text-xl font-semibold tracking-[-0.02em] text-[#151E38]"
             >
               Mi pedido
             </h2>
@@ -124,7 +124,7 @@ export function OrderDrawer({
             type="button"
             onClick={onClose}
             aria-label="Cerrar mi pedido"
-            className="w-9 h-9 inline-flex items-center justify-center text-[#202B50] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
+            className="w-9 h-9 inline-flex items-center justify-center text-[#151E38] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -133,7 +133,7 @@ export function OrderDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-              <p className="text-xl font-semibold tracking-[-0.02em] text-[#202B50]">
+              <p className="text-xl font-semibold tracking-[-0.02em] text-[#151E38]">
                 Tu pedido está vacío
               </p>
               <p className="text-sm text-[#585D6E] mt-2 max-w-xs leading-relaxed">
@@ -142,7 +142,7 @@ export function OrderDrawer({
               <a
                 href="#catalogo"
                 onClick={onClose}
-                className="mt-6 inline-flex items-center justify-center px-6 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full hover:bg-[#151E38] transition-colors"
+                className="mt-6 inline-flex items-center justify-center px-6 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full hover:bg-[#151E38]/90/90 transition-colors"
               >
                 Explorar catálogo
               </a>
@@ -166,7 +166,7 @@ export function OrderDrawer({
                           <p className="text-[11px] text-[#585D6E] truncate">
                             {fragrance.brand}
                           </p>
-                          <p className="text-[15px] leading-tight font-semibold tracking-[-0.01em] text-[#202B50] truncate">
+                          <p className="text-[15px] leading-tight font-semibold tracking-[-0.01em] text-[#151E38] truncate">
                             {fragrance.name}
                           </p>
                           <p className="text-[11px] text-[#585D6E] tabular-nums mt-0.5">
@@ -177,7 +177,7 @@ export function OrderDrawer({
                           type="button"
                           onClick={() => onRemoveItem(fragrance.id)}
                           aria-label={`Quitar ${fragrance.fullTitle}`}
-                          className="p-1.5 text-[#585D6E] hover:text-[#202B50] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
+                          className="p-1.5 text-[#585D6E] hover:text-[#151E38] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -189,24 +189,24 @@ export function OrderDrawer({
                             type="button"
                             onClick={() => onUpdateQuantity(fragrance.id, -1)}
                             aria-label={`Restar uno de ${fragrance.fullTitle}`}
-                            className="w-7 h-7 inline-flex items-center justify-center text-[#202B50] hover:bg-[#E2E0DC]/50 rounded-l-full transition-colors cursor-pointer"
+                            className="w-7 h-7 inline-flex items-center justify-center text-[#151E38] hover:bg-[#E2E0DC]/50 rounded-l-full transition-colors cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="w-7 text-center text-xs font-medium text-[#202B50] tabular-nums">
+                          <span className="w-7 text-center text-xs font-medium text-[#151E38] tabular-nums">
                             {quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(fragrance.id, 1)}
                             aria-label={`Sumar uno de ${fragrance.fullTitle}`}
-                            className="w-7 h-7 inline-flex items-center justify-center text-[#202B50] hover:bg-[#E2E0DC]/50 rounded-r-full transition-colors cursor-pointer"
+                            className="w-7 h-7 inline-flex items-center justify-center text-[#151E38] hover:bg-[#E2E0DC]/50 rounded-r-full transition-colors cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
 
-                        <span className="text-sm font-semibold text-[#202B50] tabular-nums">
+                        <span className="text-sm font-semibold text-[#151E38] tabular-nums">
                           {formatLempiras(fragrance.price * quantity)}
                         </span>
                       </div>
@@ -216,7 +216,7 @@ export function OrderDrawer({
               </div>
 
               <div className="pt-4 border-t border-[#E2E0DC] space-y-3">
-                <p className="text-xs font-semibold text-[#202B50]">
+                <p className="text-xs font-semibold text-[#151E38]">
                   Datos opcionales para tu consulta
                 </p>
                 <div className="space-y-2.5">
@@ -225,14 +225,14 @@ export function OrderDrawer({
                     placeholder="Tu nombre"
                     value={customer.name}
                     onChange={(e) => setCustomer((c) => ({ ...c, name: e.target.value }))}
-                    className="w-full px-4 py-2.5 text-sm bg-[#FAF9F6] border border-[#E2E0DC] rounded-xl text-[#21263A] placeholder:text-[#585D6E]/75 focus:border-[#8D6F3F] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm bg-[#FAF9F6] border border-[#E2E0DC] rounded-xl text-[#151E38] placeholder:text-[#585D6E]/75 focus:border-[#8D6F3F] focus:outline-none"
                   />
                   <input
                     type="text"
                     placeholder="Ciudad o colonia (ej. Tegucigalpa, San Pedro Sula)"
                     value={customer.city}
                     onChange={(e) => setCustomer((c) => ({ ...c, city: e.target.value }))}
-                    className="w-full px-4 py-2.5 text-sm bg-[#FAF9F6] border border-[#E2E0DC] rounded-xl text-[#21263A] placeholder:text-[#585D6E]/75 focus:border-[#8D6F3F] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm bg-[#FAF9F6] border border-[#E2E0DC] rounded-xl text-[#151E38] placeholder:text-[#585D6E]/75 focus:border-[#8D6F3F] focus:outline-none"
                   />
                   <div className="flex flex-wrap gap-1.5" aria-label="Ciudades frecuentes">
                     {['Tegucigalpa', 'San Pedro Sula', 'La Ceiba', 'Choluteca'].map((city) => {
@@ -244,8 +244,8 @@ export function OrderDrawer({
                           onClick={() => setCustomer((c) => ({ ...c, city }))}
                           className={`px-3 py-1 text-[11px] font-medium rounded-full border transition-colors cursor-pointer ${
                             selected
-                              ? 'bg-[#202B50] text-white border-[#202B50]'
-                              : 'bg-white text-[#585D6E] border-[#E2E0DC] hover:border-[#202B50]/40'
+                              ? 'bg-[#151E38] text-white border-[#151E38]'
+                              : 'bg-white text-[#585D6E] border-[#E2E0DC] hover:border-[#151E38]/40'
                           }`}
                         >
                           {city}
@@ -258,7 +258,7 @@ export function OrderDrawer({
                     placeholder="Nota adicional (opcional)"
                     value={customer.notes}
                     onChange={(e) => setCustomer((c) => ({ ...c, notes: e.target.value }))}
-                    className="w-full px-4 py-2.5 text-sm bg-[#FAF9F6] border border-[#E2E0DC] rounded-xl text-[#21263A] placeholder:text-[#585D6E]/75 focus:border-[#8D6F3F] focus:outline-none resize-none"
+                    className="w-full px-4 py-2.5 text-sm bg-[#FAF9F6] border border-[#E2E0DC] rounded-xl text-[#151E38] placeholder:text-[#585D6E]/75 focus:border-[#8D6F3F] focus:outline-none resize-none"
                   />
                 </div>
               </div>
@@ -270,7 +270,7 @@ export function OrderDrawer({
           <div className="px-6 py-5 border-t border-[#E2E0DC] bg-[#FAF9F6] space-y-3.5">
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-sm text-[#585D6E]">Subtotal de referencia</span>
-              <span className="text-xl font-semibold text-[#202B50] tabular-nums">
+              <span className="text-xl font-semibold text-[#151E38] tabular-nums">
                 {formatLempiras(subtotal)}
               </span>
             </div>
@@ -292,7 +292,7 @@ export function OrderDrawer({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium border border-[#E2E0DC] bg-white text-[#202B50] hover:border-[#202B50]/40 rounded-full transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium border border-[#E2E0DC] bg-white text-[#151E38] hover:border-[#151E38]/40 rounded-full transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -311,7 +311,7 @@ export function OrderDrawer({
                 href={STORE_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium border border-[#E2E0DC] bg-white text-[#202B50] hover:border-[#202B50]/40 rounded-full transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium border border-[#E2E0DC] bg-white text-[#151E38] hover:border-[#151E38]/40 rounded-full transition-colors"
               >
                 <InstagramIcon className="w-3.5 h-3.5" />
                 <span>Escribir por IG</span>
@@ -321,7 +321,7 @@ export function OrderDrawer({
             <button
               type="button"
               onClick={onClearCart}
-              className="w-full text-center text-xs text-[#585D6E] hover:text-[#202B50] py-1 cursor-pointer"
+              className="w-full text-center text-xs text-[#585D6E] hover:text-[#151E38] py-1 cursor-pointer"
             >
               Vaciar pedido
             </button>

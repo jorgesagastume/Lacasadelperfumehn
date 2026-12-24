@@ -341,7 +341,7 @@ export function ScentFinder({
             <button
               type="button"
               onClick={() => onExploreMore(activeMood.filterQuery)}
-              className="inline-flex items-center gap-2 self-start lg:self-auto text-xs font-semibold text-[#202B50] hover:text-[#8D6F3F] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 self-start lg:self-auto text-xs font-semibold text-[#151E38] hover:text-[#8D6F3F] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{activeMood.ctaLabel}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -366,8 +366,8 @@ export function ScentFinder({
                   onClick={() => setActiveMoodId(mood.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border transition-[transform,background-color,color,border-color] duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#202B50] text-white border-[#202B50] shadow-[0_8px_20px_-10px_rgba(32,43,80,0.6)]'
-                      : 'bg-[#FAF9F6] text-[#202B50] border-[#E6E2DA] hover:border-[#C4AD80] hover:bg-[#F2EFE9]'
+                      ? 'bg-[#151E38] text-white border-[#151E38] shadow-[0_8px_20px_-10px_rgba(21,30,56,0.6)]'
+                      : 'bg-[#FAF9F6] text-[#151E38] border-[#E6E2DA] hover:border-[#C4AD80] hover:bg-[#F2EFE9]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -430,7 +430,7 @@ export function ScentFinder({
                             className={`p-1 -m-1 rounded-full transition-colors cursor-pointer ${
                               isFav
                                 ? 'text-[#B84C65]'
-                                : 'text-[#6B7080]/70 hover:text-[#202B50]'
+                                : 'text-[#6B7080]/70 hover:text-[#151E38]'
                             }`}
                           >
                             <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
@@ -473,7 +473,7 @@ export function ScentFinder({
                     </div>
 
                     {qty > 0 ? (
-                      <div className="inline-flex items-center h-9 bg-[#202B50] text-white rounded-full px-1">
+                      <div className="inline-flex items-center h-9 bg-[#151E38] text-white rounded-full px-1">
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(fragrance.id, -1)}
@@ -498,7 +498,7 @@ export function ScentFinder({
                       <button
                         type="button"
                         onClick={() => onAddToCart(fragrance)}
-                        className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#202B50] hover:bg-[#151E38] text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-95 cursor-pointer whitespace-nowrap"
+                        className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#151E38] hover:bg-[#151E38]/90/90 text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-95 cursor-pointer whitespace-nowrap"
                       >
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Lo quiero</span>

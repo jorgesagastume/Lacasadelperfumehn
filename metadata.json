@@ -1,0 +1,6 @@
+{
+  "name": "La Casa del Perfume",
+  "description": "Perfumería selecta en Honduras: fragancias árabes, de diseñador y de nicho con precios en lempiras, envíos a todo el país y atención directa por WhatsApp e Instagram.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppGeneralUrl, STORE_CONTACT } from '../config/contact';
 import { BRAND_LOGO_NAVY_URL } from '../data/fragrances';
 import { InstagramIcon, WhatsAppIcon } from './Icons';
@@ -34,6 +34,14 @@ export function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [bumpKey, setBumpKey] = useState(0);
+  const [logoLoaded, setLogoLoaded] = useState(false);
+  const logoRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (logoRef.current?.complete && logoRef.current.naturalWidth > 0) {
+      setLogoLoaded(true);
+    }
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -62,12 +70,22 @@ export function Header({
             type="button"
             onClick={() => onNavigate('home', 'inicio')}
             aria-label="La Casa del Perfume — Inicio"
-            className="inline-flex items-center shrink-0 py-1 cursor-pointer"
+            className="relative inline-flex items-center shrink-0 py-1 cursor-pointer"
           >
+            {!logoLoaded && (
+              <div
+                aria-hidden="true"
+                className="w-32 sm:w-36 h-10 sm:h-11 rounded-full skeleton-shimmer"
+              />
+            )}
             <img
+              ref={logoRef}
               src={BRAND_LOGO_NAVY_URL}
               alt="La Casa del Perfume"
-              className="h-[54px] sm:h-[62px] w-auto object-contain block"
+              onLoad={() => setLogoLoaded(true)}
+              className={`h-[54px] sm:h-[62px] w-auto object-contain block transition-opacity duration-300 ${
+                logoLoaded ? 'opacity-100' : 'opacity-0 absolute pointer-events-none'
+              }`}
             />
           </button>
 
@@ -86,7 +104,7 @@ export function Header({
                   className={`relative py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-[#C4AD80] after:transition-all after:duration-200 ${
                     isCurrent
                       ? 'text-[#151E38] font-semibold after:w-full'
-                      : 'hover:text-[#151E38] after:w-0 hover:after:w-full'
+                      : 'hover:text-[#202B50] after:w-0 hover:after:w-full'
                   }`}
                 >
                   {item.label}
@@ -101,7 +119,7 @@ export function Header({
                 type="button"
                 onClick={onOpenFavorites}
                 aria-label={`Ver favoritos (${favoritesCount})`}
-                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium text-[#151E38] border border-[#E6E2DA] hover:border-[#C4AD80] bg-[#FAF9F6] rounded-full transition-colors cursor-pointer tabular-nums"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium text-[#202B50] border border-[#E6E2DA] hover:border-[#C4AD80] bg-[#FAF9F6] rounded-full transition-colors cursor-pointer tabular-nums"
               >
                 <span aria-hidden="true" className="text-[#B84C65] text-sm leading-none">
                   ♥
@@ -114,13 +132,13 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`Abrir mi pedido (${cartCount} fragancias)`}
-              className="group relative inline-flex items-center justify-center w-10 h-10 text-[#151E38] border border-[#E2E0DC] hover:border-[#151E38]/45 bg-[#FAF9F6] hover:bg-white transition-colors rounded-full shrink-0 cursor-pointer"
+              className="group relative inline-flex items-center justify-center w-10 h-10 text-[#202B50] border border-[#E2E0DC] hover:border-[#202B50]/45 bg-[#FAF9F6] hover:bg-white transition-colors rounded-full shrink-0 cursor-pointer"
             >
               <svg
                 viewBox="0 0 20 20"
                 fill="none"
                 aria-hidden="true"
-                className="w-[17px] h-[17px] text-[#151E38] transition-transform duration-200 group-hover:-translate-y-px"
+                className="w-[17px] h-[17px] text-[#202B50] transition-transform duration-200 group-hover:-translate-y-px"
               >
                 <path
                   d="M4.5 7.25H15.5L14.65 15.6C14.57 16.4 13.9 17 13.1 17H6.9C6.1 17 5.43 16.4 5.35 15.6L4.5 7.25Z"
@@ -138,7 +156,7 @@ export function Header({
               {cartCount > 0 && (
                 <span
                   key={bumpKey}
-                  className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-[#151E38] text-white text-[10px] font-semibold tabular-nums leading-none ring-2 ring-white animate-[badgeBump_280ms_cubic-bezier(0.16,1,0.3,1)]"
+                  className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-[#202B50] text-white text-[10px] font-semibold tabular-nums leading-none ring-2 ring-white animate-[badgeBump_280ms_cubic-bezier(0.16,1,0.3,1)]"
                 >
                   {cartCount}
                 </span>
@@ -150,7 +168,7 @@ export function Header({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 text-[#151E38] hover:bg-[#F2EFE9] rounded-full transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 text-[#202B50] hover:bg-[#F2EFE9] rounded-full transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -173,7 +191,7 @@ export function Header({
                     className={`py-2.5 px-3 text-sm rounded-xl text-left transition-colors cursor-pointer ${
                       isCurrent
                         ? 'bg-[#FAF9F6] text-[#151E38] font-semibold'
-                        : 'font-medium text-[#151E38] hover:bg-[#FAF9F6]'
+                        : 'font-medium text-[#202B50] hover:bg-[#FAF9F6]'
                     }`}
                   >
                     {item.label}
@@ -187,7 +205,7 @@ export function Header({
                     setMobileMenuOpen(false);
                     onOpenFavorites();
                   }}
-                  className="py-2.5 px-3 text-sm font-medium text-[#151E38] rounded-xl hover:bg-[#FAF9F6] transition-colors text-left"
+                  className="py-2.5 px-3 text-sm font-medium text-[#202B50] rounded-xl hover:bg-[#FAF9F6] transition-colors text-left"
                 >
                   Mis favoritos ({favoritesCount})
                 </button>
@@ -208,7 +226,7 @@ export function Header({
                 href={STORE_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-medium border border-[#E2E0DC] text-[#151E38] rounded-full"
+                className="inline-flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-medium border border-[#E2E0DC] text-[#202B50] rounded-full"
               >
                 <InstagramIcon className="w-3.5 h-3.5" />
                 Instagram

@@ -29,15 +29,22 @@ export function ProductModal({
 }: ProductModalProps) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [dragX, setDragX] = useState(0);
   const startXRef = useRef<number | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setQuantity(1);
     setAdded(false);
     setImageError(false);
-  }, [fragrance?.id]);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    } else {
+      setImageLoaded(false);
+    }
+  }, [fragrance?.id, fragrance?.imageUrl]);
 
   useEffect(() => {
     if (!fragrance) return;
@@ -82,7 +89,7 @@ export function ProductModal({
                 type="button"
                 onClick={onPrev}
                 aria-label="Fragancia anterior"
-                className="w-8 h-8 inline-flex items-center justify-center text-[#151E38] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
+                className="w-8 h-8 inline-flex items-center justify-center text-[#202B50] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -90,7 +97,7 @@ export function ProductModal({
                 type="button"
                 onClick={onNext}
                 aria-label="Siguiente fragancia"
-                className="w-8 h-8 inline-flex items-center justify-center text-[#151E38] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
+                className="w-8 h-8 inline-flex items-center justify-center text-[#202B50] hover:bg-[#FAF9F6] rounded-full transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -106,7 +113,7 @@ export function ProductModal({
               className={`w-9 h-9 inline-flex items-center justify-center rounded-full border transition-[transform,color,border-color] active:scale-90 cursor-pointer ${
                 isFavorite
                   ? 'border-[#B84C65]/40 bg-[#B84C65]/10 text-[#B84C65]'
-                  : 'bg-white border-[#E2E0DC] text-[#585D6E] hover:text-[#151E38]'
+                  : 'bg-white border-[#E2E0DC] text-[#585D6E] hover:text-[#202B50]'
               }`}
             >
               <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
@@ -117,7 +124,7 @@ export function ProductModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar detalle"
-            className="w-9 h-9 inline-flex items-center justify-center bg-white hover:bg-[#FAF9F6] text-[#151E38] rounded-full border border-[#E2E0DC] transition-colors cursor-pointer"
+            className="w-9 h-9 inline-flex items-center justify-center bg-white hover:bg-[#FAF9F6] text-[#202B50] rounded-full border border-[#E2E0DC] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -144,25 +151,35 @@ export function ProductModal({
             startXRef.current = null;
             setDragX(0);
           }}
-          className="md:col-span-5 bg-white p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#E2E0DC]/70 select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-hidden"
+          className="relative md:col-span-5 bg-white p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#E2E0DC]/70 select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-hidden min-h-[260px]"
         >
+          {!imageError && !imageLoaded && (
+            <div
+              aria-hidden="true"
+              className="w-full max-w-[260px] aspect-[4/5] rounded-2xl skeleton-shimmer"
+            />
+          )}
           {!imageError ? (
             <img
+              ref={imgRef}
               key={fragrance.id}
               src={fragrance.imageUrl}
               alt={fragrance.fullTitle}
               decoding="async"
               draggable={false}
               referrerPolicy="no-referrer"
+              onLoad={() => setImageLoaded(true)}
               onError={() => setImageError(true)}
               style={{
                 transform: `translate3d(${Math.max(-90, Math.min(90, dragX * 0.55))}px, 0, 0)`,
               }}
-              className="w-full max-h-[280px] md:max-h-[360px] object-contain pointer-events-none transition-transform duration-150 animate-[carouselFadeIn_240ms_ease-out]"
+              className={`w-full max-h-[280px] md:max-h-[360px] object-contain pointer-events-none transition-[opacity,transform] duration-200 animate-[carouselFadeIn_240ms_ease-out] ${
+                imageLoaded ? 'opacity-100' : 'opacity-0 absolute'
+              }`}
             />
           ) : (
             <div className="w-full aspect-square flex items-center justify-center rounded-2xl bg-[#F2EFE9] p-8 text-center">
-              <span className="text-lg font-semibold text-[#151E38]/85">
+              <span className="text-lg font-semibold text-[#202B50]/85">
                 {fragrance.fullTitle}
               </span>
             </div>
@@ -181,12 +198,12 @@ export function ProductModal({
             <p className="mt-4 text-sm text-[#585D6E]">{fragrance.brand}</p>
             <h2
               id="product-modal-title"
-              className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#151E38] leading-[1.12] mt-0.5"
+              className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#202B50] leading-[1.12] mt-0.5"
             >
               {fragrance.name}
             </h2>
 
-            <p className="mt-4 text-2xl font-semibold text-[#151E38] tabular-nums">
+            <p className="mt-4 text-2xl font-semibold text-[#202B50] tabular-nums">
               {formatLempiras(fragrance.price)}
             </p>
             <div className="mt-1.5 flex items-center gap-2 text-xs text-[#585D6E]">
@@ -215,7 +232,7 @@ export function ProductModal({
                   {fragrance.notes.top && (
                     <div className="grid grid-cols-[72px_1fr] gap-2 text-xs">
                       <span className="font-semibold text-[#8D6F3F]">Salida</span>
-                      <span className="text-[#151E38] leading-relaxed capitalize">
+                      <span className="text-[#21263A] leading-relaxed capitalize">
                         {fragrance.notes.top}
                       </span>
                     </div>
@@ -223,7 +240,7 @@ export function ProductModal({
                   {fragrance.notes.heart && (
                     <div className="grid grid-cols-[72px_1fr] gap-2 text-xs">
                       <span className="font-semibold text-[#8D6F3F]">Corazón</span>
-                      <span className="text-[#151E38] leading-relaxed capitalize">
+                      <span className="text-[#21263A] leading-relaxed capitalize">
                         {fragrance.notes.heart}
                       </span>
                     </div>
@@ -231,7 +248,7 @@ export function ProductModal({
                   {fragrance.notes.base && (
                     <div className="grid grid-cols-[72px_1fr] gap-2 text-xs">
                       <span className="font-semibold text-[#8D6F3F]">Fondo</span>
-                      <span className="text-[#151E38] leading-relaxed capitalize">
+                      <span className="text-[#21263A] leading-relaxed capitalize">
                         {fragrance.notes.base}
                       </span>
                     </div>
@@ -248,18 +265,18 @@ export function ProductModal({
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Disminuir cantidad"
-                  className="w-10 h-10 inline-flex items-center justify-center text-[#151E38] hover:bg-[#FAF9F6] rounded-l-full transition-colors cursor-pointer"
+                  className="w-10 h-10 inline-flex items-center justify-center text-[#202B50] hover:bg-[#FAF9F6] rounded-l-full transition-colors cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-9 text-center text-sm font-medium text-[#151E38] tabular-nums">
+                <span className="w-9 text-center text-sm font-medium text-[#202B50] tabular-nums">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
                   aria-label="Aumentar cantidad"
-                  className="w-10 h-10 inline-flex items-center justify-center text-[#151E38] hover:bg-[#FAF9F6] rounded-r-full transition-colors cursor-pointer"
+                  className="w-10 h-10 inline-flex items-center justify-center text-[#202B50] hover:bg-[#FAF9F6] rounded-r-full transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -271,7 +288,7 @@ export function ProductModal({
                 className={`flex-1 inline-flex items-center justify-center gap-2 h-10 px-5 text-xs sm:text-sm font-semibold rounded-full transition-colors cursor-pointer whitespace-nowrap ${
                   added
                     ? 'bg-[#1B6B4A] text-white'
-                    : 'bg-[#151E38] text-white hover:bg-[#151E38]/90/90'
+                    : 'bg-[#202B50] text-white hover:bg-[#151E38]'
                 }`}
               >
                 {added ? (
@@ -300,7 +317,7 @@ export function ProductModal({
                 href={STORE_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-medium border border-[#151E38]/25 bg-white text-[#151E38] hover:border-[#151E38] rounded-full transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-medium border border-[#202B50]/25 bg-white text-[#202B50] hover:border-[#202B50] rounded-full transition-colors whitespace-nowrap"
               >
                 <InstagramIcon className="w-4 h-4" />
                 <span>Ver en Instagram</span>

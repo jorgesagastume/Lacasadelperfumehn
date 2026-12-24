@@ -1,5 +1,5 @@
 import { Heart, Minus, Plus } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppInquiryUrl, formatLempiras } from '../config/contact';
 import type { Fragrance } from '../data/fragrances';
 import { WhatsAppIcon } from './Icons';
@@ -25,11 +25,18 @@ export function ProductCard({
   onSelect,
   animationIndex = 0,
 }: ProductCardProps) {
+  const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setImageError(false);
-  }, [fragrance.id]);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    } else {
+      setImageLoaded(false);
+    }
+  }, [fragrance.id, fragrance.imageUrl]);
 
   // Cap stagger delay so all 24 items settle swiftly within ~280ms
   const staggerMs = Math.min(animationIndex, 8) * 28;
@@ -44,20 +51,30 @@ export function ProductCard({
           type="button"
           onClick={() => onSelect(fragrance)}
           aria-label={`Ver detalles de ${fragrance.fullTitle}`}
-          className="w-full h-full flex items-center justify-center p-5 cursor-pointer"
+          className="relative w-full h-full flex items-center justify-center p-5 cursor-pointer"
         >
+          {!imageError && !imageLoaded && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-4 rounded-2xl skeleton-shimmer"
+            />
+          )}
           {!imageError ? (
             <img
+              ref={imgRef}
               src={fragrance.imageUrl}
               alt={fragrance.fullTitle}
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
+              onLoad={() => setImageLoaded(true)}
               onError={() => setImageError(true)}
-              className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+              className={`w-full h-full object-contain transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.05] ${
+                imageLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           ) : (
-            <span className="text-base font-medium text-[#151E38]/75 text-center">
+            <span className="text-base font-medium text-[#202B50]/75 text-center">
               {fragrance.fullTitle}
             </span>
           )}
@@ -76,7 +93,7 @@ export function ProductCard({
           className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-[transform,opacity,background-color,color] duration-150 active:scale-90 cursor-pointer ${
             isFavorite
               ? 'bg-[#B84C65]/10 text-[#B84C65] opacity-100'
-              : 'bg-[#FAF9F6]/90 text-[#6B7080] opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:text-[#151E38]'
+              : 'bg-[#FAF9F6]/90 text-[#6B7080] opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:text-[#202B50]'
           }`}
         >
           <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
@@ -96,7 +113,7 @@ export function ProductCard({
           onClick={() => onSelect(fragrance)}
           className="mt-1 text-left cursor-pointer"
         >
-          <h3 className="text-[19px] leading-[1.2] font-semibold tracking-[-0.015em] text-[#151E38] group-hover:text-[#8D6F3F] transition-colors truncate">
+          <h3 className="text-[19px] leading-[1.2] font-semibold tracking-[-0.015em] text-[#202B50] group-hover:text-[#8D6F3F] transition-colors truncate">
             {fragrance.name}
           </h3>
         </button>
@@ -107,7 +124,7 @@ export function ProductCard({
 
         <div className="mt-4 pt-3.5 border-t border-[#E2E0DC]/90 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="block text-[17px] font-semibold text-[#151E38] tabular-nums leading-tight">
+            <span className="block text-[17px] font-semibold text-[#202B50] tabular-nums leading-tight">
               {formatLempiras(fragrance.price)}
             </span>
             <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-[#585D6E]">
@@ -132,7 +149,7 @@ export function ProductCard({
             </a>
 
             {quantityInCart > 0 ? (
-              <div className="inline-flex items-center h-9 bg-[#151E38] text-white rounded-full px-1 animate-[carouselFadeIn_180ms_ease-out]">
+              <div className="inline-flex items-center h-9 bg-[#202B50] text-white rounded-full px-1 animate-[carouselFadeIn_180ms_ease-out]">
                 <button
                   type="button"
                   onClick={() => onUpdateQuantity(fragrance.id, -1)}
@@ -158,7 +175,7 @@ export function ProductCard({
                 type="button"
                 onClick={() => onAdd(fragrance)}
                 aria-label={`Agregar ${fragrance.fullTitle} a mi pedido`}
-                className="h-9 px-4 inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-full bg-[#151E38] text-white hover:bg-[#151E38]/90/90 transition-[transform,background-color] duration-150 active:scale-95 cursor-pointer whitespace-nowrap"
+                className="h-9 px-4 inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-full bg-[#202B50] text-white hover:bg-[#151E38] transition-[transform,background-color] duration-150 active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Agregar</span>

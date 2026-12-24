@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppGeneralUrl, STORE_CONTACT } from '../config/contact';
 import { BRAND_LOGO_URL } from '../data/fragrances';
 import type { AppPage } from './Header';
@@ -8,8 +9,17 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const [logoLoaded, setLogoLoaded] = useState(false);
+  const logoRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (logoRef.current?.complete && logoRef.current.naturalWidth > 0) {
+      setLogoLoaded(true);
+    }
+  }, []);
+
   return (
-    <footer className="bg-[#151E38] border-t border-[#C4AD80]/25 text-white">
+    <footer className="bg-[#0E1529] border-t border-white/10 text-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
           <div className="md:col-span-5 flex flex-col items-start gap-3">
@@ -17,12 +27,22 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               onClick={() => onNavigate?.('home', 'inicio')}
               aria-label="La Casa del Perfume — Inicio"
-              className="inline-flex items-center shrink-0 cursor-pointer"
+              className="relative inline-flex items-center shrink-0 cursor-pointer"
             >
+              {!logoLoaded && (
+                <div
+                  aria-hidden="true"
+                  className="w-40 sm:w-48 h-14 sm:h-16 rounded-2xl skeleton-shimmer-dark"
+                />
+              )}
               <img
+                ref={logoRef}
                 src={BRAND_LOGO_URL}
                 alt="La Casa del Perfume"
-                className="h-[72px] sm:h-[86px] w-auto object-contain block"
+                onLoad={() => setLogoLoaded(true)}
+                className={`h-[72px] sm:h-[86px] w-auto object-contain block transition-opacity duration-300 ${
+                  logoLoaded ? 'opacity-100' : 'opacity-0 absolute pointer-events-none'
+                }`}
               />
             </button>
             <p className="text-xs text-white/65">

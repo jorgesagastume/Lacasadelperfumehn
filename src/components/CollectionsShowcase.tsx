@@ -1,9 +1,45 @@
 import { ArrowRight } from 'lucide-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BRAND_DIRECTORY } from '../data/brands';
 import { FRAGRANCES, type FragranceCategory } from '../data/fragrances';
 import { BrandLogoMark } from './BrandLogoMark';
 import type { CategoryFilter } from './CatalogSection';
+
+function CollectionImage({ src, alt }: { src: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  return (
+    <div className="relative w-24 sm:w-28 lg:w-32 aspect-[4/5] shrink-0 flex items-center justify-center rounded-2xl bg-white/80 p-2.5 shadow-[0_10px_24px_-16px_rgba(21,30,56,0.24)] overflow-hidden">
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-2 rounded-xl skeleton-shimmer"
+        />
+      )}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-contain transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.08] ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
+  );
+}
 
 interface CollectionMeta {
   category: FragranceCategory;
@@ -34,7 +70,7 @@ const COLLECTIONS: CollectionMeta[] = [
       'Los clásicos infalibles y modernos que funcionan para la oficina, salir o regalar.',
     cta: 'Explorar diseñador',
     featuredId: '3348901368247', // Dior Sauvage
-    bgClass: 'bg-[#F5F3EE]',
+    bgClass: 'bg-[#EEF1F6]',
   },
   {
     category: 'Nicho',
@@ -107,7 +143,7 @@ export function CollectionsShowcase({
                     </p>
                   </div>
 
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#151E38] group-hover:text-[#8D6F3F] transition-colors">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#202B50] group-hover:text-[#8D6F3F] transition-colors">
                     <span>{col.cta}</span>
                     <ArrowRight
                       className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
@@ -116,18 +152,7 @@ export function CollectionsShowcase({
                   </span>
                 </div>
 
-                {imgUrl && (
-                  <div className="w-24 sm:w-28 lg:w-32 aspect-[4/5] shrink-0 flex items-center justify-center rounded-2xl bg-white/80 p-2.5 shadow-[0_10px_24px_-16px_rgba(21,30,56,0.24)]">
-                    <img
-                      src={imgUrl}
-                      alt={col.title}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]"
-                    />
-                  </div>
-                )}
+                {imgUrl && <CollectionImage src={imgUrl} alt={col.title} />}
               </button>
             );
           })}
@@ -166,7 +191,7 @@ export function CollectionsShowcase({
               <button
                 type="button"
                 onClick={onOpenBrands}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#151E38] hover:bg-[#151E38]/90/90 text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#202B50] hover:bg-[#151E38] text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer"
               >
                 <span>Ver nuestras marcas</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

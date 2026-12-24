@@ -4,14 +4,14 @@
   --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-navy: #151e38;
+  --color-navy: #202b50;
   --color-night: #151e38;
   --color-gold: #c4ad80;
   --color-gold-dark: #8d6f3f;
   --color-canvas: #faf9f6;
   --color-surface: #f2efe9;
   --color-surface-elevated: #ffffff;
-  --color-ink: #151e38;
+  --color-ink: #21263a;
   --color-muted: #585d6e;
   --color-border-hairline: #e2e0dc;
   --color-bronze: #8d6f3f;
@@ -131,3 +131,55 @@
     transform: scaleX(1);
   }
 }
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #EFECE6;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    105deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.75) 45%,
+    rgba(196, 173, 128, 0.2) 54%,
+    transparent 82%
+  );
+  animation: skeletonShimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.skeleton-shimmer-dark {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.045);
+}
+
+.skeleton-shimmer-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.09) 46%,
+    rgba(196, 173, 128, 0.16) 54%,
+    transparent 80%
+  );
+  animation: skeletonShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+

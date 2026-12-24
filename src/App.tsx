@@ -314,7 +314,7 @@ export default function App() {
       : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#151E38]">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#21263A]">
       <Header
         activePage={route.page}
         cartCount={totalItems}

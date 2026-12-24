@@ -6,7 +6,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_BRANDS,
   FRAGRANCES,
@@ -18,6 +18,7 @@ import {
   type SortOption,
 } from '../data/fragrances';
 import { ProductCard } from './ProductCard';
+import { ProductCardSkeleton } from './Skeleton';
 
 export type CategoryFilter = 'Todos' | FragranceCategory | 'Favoritos';
 
@@ -76,6 +77,29 @@ export function CatalogSection({
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [page, setPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [isGridLoading, setIsGridLoading] = useState(true);
+  const gridTimerRef = useRef<number | null>(null);
+
+  const triggerGridSkeleton = (durationMs = 160) => {
+    setIsGridLoading(true);
+    if (gridTimerRef.current !== null) {
+      window.clearTimeout(gridTimerRef.current);
+    }
+    gridTimerRef.current = window.setTimeout(() => {
+      setIsGridLoading(false);
+    }, durationMs);
+  };
+
+  useEffect(() => {
+    gridTimerRef.current = window.setTimeout(() => {
+      setIsGridLoading(false);
+    }, 220);
+    return () => {
+      if (gridTimerRef.current !== null) {
+        window.clearTimeout(gridTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!requestedFilter) return;
@@ -94,6 +118,7 @@ export function CatalogSection({
     setPriceRange('all');
     setSortBy('featured');
     setPage(1);
+    triggerGridSkeleton();
   }, [requestedFilter]);
 
   const categories: CategoryFilter[] =
@@ -172,6 +197,7 @@ export function CatalogSection({
       onClear: () => {
         setCategory('Todos');
         setPage(1);
+        triggerGridSkeleton();
       },
     });
   }
@@ -192,6 +218,7 @@ export function CatalogSection({
       onClear: () => {
         setBrand('all');
         setPage(1);
+        triggerGridSkeleton();
       },
     });
   }
@@ -202,6 +229,7 @@ export function CatalogSection({
       onClear: () => {
         setGender('Todos');
         setPage(1);
+        triggerGridSkeleton();
       },
     });
   }
@@ -213,6 +241,7 @@ export function CatalogSection({
       onClear: () => {
         setPriceRange('all');
         setPage(1);
+        triggerGridSkeleton();
       },
     });
   }
@@ -227,15 +256,18 @@ export function CatalogSection({
     setPriceRange('all');
     setSortBy('featured');
     setPage(1);
+    triggerGridSkeleton();
   };
 
   const handleCategoryChange = (next: CategoryFilter) => {
     setCategory(next);
     setPage(1);
+    triggerGridSkeleton();
   };
 
   const handlePageChange = (nextPage: number) => {
     setPage(nextPage);
+    triggerGridSkeleton();
     const el = document.getElementById('catalogo');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -279,8 +311,8 @@ export function CatalogSection({
                   onClick={() => handleCategoryChange(item)}
                   className={`px-4 py-2 text-xs sm:text-[13px] font-medium rounded-full border transition-[background-color,color,border-color] duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
                     active
-                      ? 'bg-[#151E38] text-white border-[#151E38]'
-                      : 'bg-white text-[#151E38] border-[#E2E0DC] hover:border-[#151E38]/45'
+                      ? 'bg-[#202B50] text-white border-[#202B50]'
+                      : 'bg-white text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
                   }`}
                 >
                   {item === 'Favoritos' && (
@@ -315,7 +347,7 @@ export function CatalogSection({
                 }}
                 placeholder="Buscar perfume, marca o nota (vainilla, café, rosa, oud...)"
                 aria-label="Buscar perfume, marca o nota aromática"
-                className="w-full h-11 pl-11 pr-9 bg-white border border-[#E2E0DC] rounded-full text-sm text-[#151E38] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
+                className="w-full h-11 pl-11 pr-9 bg-white border border-[#E2E0DC] rounded-full text-sm text-[#21263A] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
               />
               {query && (
                 <button
@@ -325,7 +357,7 @@ export function CatalogSection({
                     setPage(1);
                   }}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#151E38] rounded-full cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#202B50] rounded-full cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -338,8 +370,8 @@ export function CatalogSection({
               aria-expanded={mobileFiltersOpen}
               className={`md:hidden h-11 px-4 inline-flex items-center gap-2 rounded-full border text-xs font-medium shrink-0 cursor-pointer transition-colors ${
                 mobileFiltersOpen || hasSecondaryFilters
-                  ? 'bg-[#151E38] text-white border-[#151E38]'
-                  : 'bg-white text-[#151E38] border-[#E2E0DC]'
+                  ? 'bg-[#202B50] text-white border-[#202B50]'
+                  : 'bg-white text-[#202B50] border-[#E2E0DC]'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
@@ -362,8 +394,8 @@ export function CatalogSection({
                   }}
                   className={`px-3 py-1 text-[11px] font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#151E38] text-white border-[#151E38]'
-                      : 'bg-white text-[#585D6E] border-[#E6E2DA] hover:border-[#151E38]/40 hover:text-[#151E38]'
+                      ? 'bg-[#202B50] text-white border-[#202B50]'
+                      : 'bg-white text-[#585D6E] border-[#E6E2DA] hover:border-[#202B50]/40 hover:text-[#202B50]'
                   }`}
                 >
                   {note}
@@ -382,9 +414,10 @@ export function CatalogSection({
               onChange={(e) => {
                 setBrand(e.target.value);
                 setPage(1);
+                triggerGridSkeleton();
               }}
               aria-label="Filtrar por marca"
-              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
             >
               <option value="all">Todas las marcas</option>
               {ALL_BRANDS.map((b) => (
@@ -399,9 +432,10 @@ export function CatalogSection({
               onChange={(e) => {
                 setGender(e.target.value as 'Todos' | FragranceGender);
                 setPage(1);
+                triggerGridSkeleton();
               }}
               aria-label="Filtrar por género"
-              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
             >
               {GENDERS.map((g) => (
                 <option key={g} value={g}>
@@ -415,9 +449,10 @@ export function CatalogSection({
               onChange={(e) => {
                 setPriceRange(e.target.value as PriceRangeId);
                 setPage(1);
+                triggerGridSkeleton();
               }}
               aria-label="Filtrar por precio"
-              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
             >
               {PRICE_RANGES.map((range) => (
                 <option key={range.id} value={range.id}>
@@ -431,9 +466,10 @@ export function CatalogSection({
               onChange={(e) => {
                 setSortBy(e.target.value as SortOption);
                 setPage(1);
+                triggerGridSkeleton();
               }}
               aria-label="Ordenar fragancias"
-              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+              className="w-full h-11 px-4 bg-white border border-[#E2E0DC] rounded-full text-xs sm:text-sm text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
             >
               <option value="featured">Destacados</option>
               <option value="price-asc">Precio: menor a mayor</option>
@@ -450,7 +486,7 @@ export function CatalogSection({
                 key={chip.key}
                 type="button"
                 onClick={chip.onClear}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#EFECE5] hover:bg-[#E2DDD2] text-[#151E38] text-xs font-medium rounded-full transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#EFECE5] hover:bg-[#E2DDD2] text-[#202B50] text-xs font-medium rounded-full transition-colors cursor-pointer"
               >
                 <span>{chip.label}</span>
                 <X className="w-3 h-3 opacity-70" aria-hidden="true" />
@@ -484,7 +520,16 @@ export function CatalogSection({
         </div>
 
         {/* Dynamic Staggered 4-Column Product Grid (24 items per page -> 19 pages) */}
-        {visibleItems.length === 0 ? (
+        {isGridLoading ? (
+          <div
+            aria-label="Cargando fragancias"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-9"
+          >
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <ProductCardSkeleton key={idx} />
+            ))}
+          </div>
+        ) : visibleItems.length === 0 ? (
           <div className="border border-[#E2E0DC] bg-white rounded-3xl py-16 px-6 text-center">
             <p className="text-2xl font-semibold tracking-[-0.02em] text-[#151E38]">
               {category === 'Favoritos'
@@ -499,7 +544,7 @@ export function CatalogSection({
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 bg-[#151E38] text-white text-xs font-medium rounded-full hover:bg-[#151E38]/90/90 transition-colors cursor-pointer"
+              className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 bg-[#202B50] text-white text-xs font-medium rounded-full hover:bg-[#151E38] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Ver toda la colección</span>
@@ -537,7 +582,7 @@ export function CatalogSection({
                 type="button"
                 onClick={() => handlePageChange(Math.max(1, safePage - 1))}
                 disabled={safePage === 1}
-                className="inline-flex items-center gap-1 h-9 px-3.5 text-xs font-medium border border-[#E2E0DC] bg-white text-[#151E38] rounded-full hover:border-[#151E38]/45 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-9 px-3.5 text-xs font-medium border border-[#E2E0DC] bg-white text-[#202B50] rounded-full hover:border-[#202B50]/45 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Anterior</span>
@@ -561,7 +606,7 @@ export function CatalogSection({
                       aria-current={entry === safePage ? 'page' : undefined}
                       className={`min-w-[36px] h-9 px-2 text-xs font-semibold tabular-nums rounded-full transition-colors cursor-pointer ${
                         entry === safePage
-                          ? 'bg-[#151E38] text-white'
+                          ? 'bg-[#202B50] text-white'
                           : 'text-[#585D6E] hover:bg-[#EFECE5] hover:text-[#151E38]'
                       }`}
                     >
@@ -575,7 +620,7 @@ export function CatalogSection({
                 type="button"
                 onClick={() => handlePageChange(Math.min(totalPages, safePage + 1))}
                 disabled={safePage === totalPages}
-                className="inline-flex items-center gap-1 h-9 px-3.5 text-xs font-medium border border-[#E2E0DC] bg-white text-[#151E38] rounded-full hover:border-[#151E38]/45 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-9 px-3.5 text-xs font-medium border border-[#E2E0DC] bg-white text-[#202B50] rounded-full hover:border-[#202B50]/45 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <span>Siguiente</span>
                 <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

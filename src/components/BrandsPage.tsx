@@ -18,6 +18,47 @@ import {
 } from '../data/fragrances';
 import { BrandLogoMark } from './BrandLogoMark';
 import { ProductCard } from './ProductCard';
+import {
+  BrandDetailSkeleton,
+  BrandDirectorySkeleton,
+  ProductCardSkeleton,
+} from './Skeleton';
+
+function BrandPreviewThumb({ src }: { src: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  return (
+    <div className="relative w-9 h-9 rounded-full bg-white border border-[#E6E2DA] p-1 flex items-center justify-center overflow-hidden shadow-xs">
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full skeleton-shimmer"
+        />
+      )}
+      <img
+        ref={imgRef}
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-contain transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
+  );
+}
 
 type BrandCategoryFilter = 'Todas' | FragranceCategory;
 type AvailabilityFilter = 'all' | 'available';
@@ -77,32 +118,7 @@ function RevealOnScroll({ children, delayMs = 0 }: RevealOnScrollProps) {
   );
 }
 
-function BrandDetailSkeleton() {
-  return (
-    <div aria-label="Cargando colección de la marca" className="space-y-8 animate-pulse">
-      <div className="bg-white border border-[#E6E2DA] rounded-[30px] p-6 sm:p-10">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div className="w-48 h-28 rounded-[24px] bg-[#EFECE6]" />
-          <div className="space-y-3 flex-1 w-full">
-            <div className="h-3 w-28 rounded-full bg-[#EFECE6]" />
-            <div className="h-9 w-56 rounded-full bg-[#EFECE6]" />
-            <div className="h-4 w-72 max-w-full rounded-full bg-[#EFECE6]" />
-          </div>
-        </div>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="space-y-3">
-            <div className="aspect-[5/4] rounded-[22px] bg-[#EFECE6]" />
-            <div className="h-3 w-24 rounded-full bg-[#EFECE6]" />
-            <div className="h-5 w-40 rounded-full bg-[#EFECE6]" />
-            <div className="h-4 w-20 rounded-full bg-[#EFECE6]" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+
 
 function normalizeInitial(name: string): string {
   return name[0]
@@ -142,6 +158,37 @@ export function BrandsPage({
   const [availability, setAvailability] = useState<AvailabilityFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isDirectoryLoading, setIsDirectoryLoading] = useState(!selectedBrandSlug);
+  const [isBrandGridLoading, setIsBrandGridLoading] = useState(false);
+  const dirTimerRef = useRef<number | null>(null);
+  const brandGridTimerRef = useRef<number | null>(null);
+
+  const triggerDirectorySkeleton = (durationMs = 150) => {
+    setIsDirectoryLoading(true);
+    if (dirTimerRef.current !== null) {
+      window.clearTimeout(dirTimerRef.current);
+    }
+    dirTimerRef.current = window.setTimeout(() => {
+      setIsDirectoryLoading(false);
+    }, durationMs);
+  };
+
+  const triggerBrandGridSkeleton = (durationMs = 150) => {
+    setIsBrandGridLoading(true);
+    if (brandGridTimerRef.current !== null) {
+      window.clearTimeout(brandGridTimerRef.current);
+    }
+    brandGridTimerRef.current = window.setTimeout(() => {
+      setIsBrandGridLoading(false);
+    }, durationMs);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (dirTimerRef.current !== null) window.clearTimeout(dirTimerRef.current);
+      if (brandGridTimerRef.current !== null) window.clearTimeout(brandGridTimerRef.current);
+    };
+  }, []);
 
   const selectedBrand: BrandEntry | null = useMemo(() => {
     if (!selectedBrandSlug) return null;
@@ -151,12 +198,15 @@ export function BrandsPage({
   useEffect(() => {
     if (!selectedBrandSlug) {
       setIsTransitioning(false);
+      triggerDirectorySkeleton(180);
       return;
     }
+    setIsDirectoryLoading(false);
     setGenderFilter('Todos');
     setPriceRange('all');
     setAvailability('all');
     setSortBy('featured');
+    setIsBrandGridLoading(false);
     setIsTransitioning(true);
     const timer = window.setTimeout(() => setIsTransitioning(false), 180);
     return () => window.clearTimeout(timer);
@@ -254,7 +304,7 @@ export function BrandsPage({
               <a
                 href="/marcas"
                 onClick={handleBackToBrands}
-                className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full hover:bg-[#151E38]/90/90 transition-colors"
+                className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full hover:bg-[#151E38] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ver todas las marcas</span>
@@ -274,7 +324,7 @@ export function BrandsPage({
             <a
               href="/marcas"
               onClick={handleBackToBrands}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#151E38] hover:text-[#8D6F3F] transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#202B50] hover:text-[#8D6F3F] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Nuestras marcas</span>
@@ -311,7 +361,7 @@ export function BrandsPage({
                   </div>
 
                   <div className="md:self-end shrink-0">
-                    <span className="inline-flex items-center px-4 py-2 rounded-full bg-[#FAF9F6] border border-[#E6E2DA] text-xs font-semibold text-[#151E38] tabular-nums">
+                    <span className="inline-flex items-center px-4 py-2 rounded-full bg-[#FAF9F6] border border-[#E6E2DA] text-xs font-semibold text-[#202B50] tabular-nums">
                       {totalCount} {totalCount === 1 ? 'fragancia disponible' : 'fragancias disponibles'}
                     </span>
                   </div>
@@ -333,11 +383,14 @@ export function BrandsPage({
                             type="button"
                             role="tab"
                             aria-selected={active}
-                            onClick={() => setGenderFilter(g)}
+                            onClick={() => {
+                              setGenderFilter(g);
+                              triggerBrandGridSkeleton();
+                            }}
                             className={`px-4 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               active
-                                ? 'bg-[#151E38] text-white border-[#151E38]'
-                                : 'bg-[#FAF9F6] text-[#151E38] border-[#E2E0DC] hover:border-[#151E38]/45'
+                                ? 'bg-[#202B50] text-white border-[#202B50]'
+                                : 'bg-[#FAF9F6] text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
                             }`}
                           >
                             {g}
@@ -349,9 +402,12 @@ export function BrandsPage({
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 lg:w-auto">
                       <select
                         value={priceRange}
-                        onChange={(e) => setPriceRange(e.target.value as PriceRangeId)}
+                        onChange={(e) => {
+                          setPriceRange(e.target.value as PriceRangeId);
+                          triggerBrandGridSkeleton();
+                        }}
                         aria-label="Filtrar por precio"
-                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
                       >
                         {PRICE_RANGES.map((range) => (
                           <option key={range.id} value={range.id}>
@@ -362,9 +418,12 @@ export function BrandsPage({
 
                       <select
                         value={availability}
-                        onChange={(e) => setAvailability(e.target.value as AvailabilityFilter)}
+                        onChange={(e) => {
+                          setAvailability(e.target.value as AvailabilityFilter);
+                          triggerBrandGridSkeleton();
+                        }}
                         aria-label="Filtrar por disponibilidad"
-                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
                       >
                         <option value="all">Disponibilidad: Todas</option>
                         <option value="available">En catálogo para pedido</option>
@@ -372,9 +431,12 @@ export function BrandsPage({
 
                       <select
                         value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value as SortOption)}
+                        onChange={(e) => {
+                          setSortBy(e.target.value as SortOption);
+                          triggerBrandGridSkeleton();
+                        }}
                         aria-label="Ordenar productos"
-                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#151E38] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
+                        className="h-10 px-4 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-xs text-[#21263A] focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
                       >
                         <option value="featured">Ordenar: Popularidad</option>
                         <option value="price-asc">Precio: menor a mayor</option>
@@ -397,6 +459,7 @@ export function BrandsPage({
                           setPriceRange('all');
                           setAvailability('all');
                           setSortBy('featured');
+                          triggerBrandGridSkeleton();
                         }}
                         className="inline-flex items-center gap-1.5 font-medium text-[#8D6F3F] hover:text-[#725830] cursor-pointer"
                       >
@@ -409,7 +472,16 @@ export function BrandsPage({
               </div>
 
               {/* Brand Products Grid */}
-              {brandFragrances.length === 0 ? (
+              {isBrandGridLoading ? (
+                <div
+                  aria-label="Cargando fragancias"
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-9"
+                >
+                  {Array.from({ length: 4 }).map((_, idx) => (
+                    <ProductCardSkeleton key={idx} />
+                  ))}
+                </div>
+              ) : brandFragrances.length === 0 ? (
                 <div className="bg-white border border-[#E6E2DA] rounded-[26px] py-14 px-6 text-center">
                   <p className="text-lg font-semibold text-[#151E38]">
                     Sin coincidencias con los filtros actuales
@@ -424,8 +496,9 @@ export function BrandsPage({
                       setPriceRange('all');
                       setAvailability('all');
                       setSortBy('featured');
+                      triggerBrandGridSkeleton();
                     }}
-                    className="mt-5 px-5 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full cursor-pointer"
+                    className="mt-5 px-5 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full cursor-pointer"
                   >
                     Ver todas las de {selectedBrand.name}
                   </button>
@@ -489,11 +562,12 @@ export function BrandsPage({
                     onClick={() => {
                       setCategory(item);
                       setActiveLetter('Todas');
+                      triggerDirectorySkeleton();
                     }}
                     className={`px-4 py-2 text-xs sm:text-[13px] font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#151E38] text-white border-[#151E38]'
-                        : 'bg-[#FAF9F6] text-[#151E38] border-[#E2E0DC] hover:border-[#151E38]/45'
+                        ? 'bg-[#202B50] text-white border-[#202B50]'
+                        : 'bg-[#FAF9F6] text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
                     }`}
                   >
                     {item}
@@ -520,14 +594,14 @@ export function BrandsPage({
                   }}
                   placeholder="Buscar marca por nombre..."
                   aria-label="Buscar marca por nombre"
-                  className="w-full h-11 pl-11 pr-9 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-sm text-[#151E38] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
+                  className="w-full h-11 pl-11 pr-9 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-sm text-[#21263A] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Limpiar búsqueda"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#151E38] rounded-full cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#202B50] rounded-full cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -541,6 +615,7 @@ export function BrandsPage({
                     setCategory('Todas');
                     setQuery('');
                     setActiveLetter('Todas');
+                    triggerDirectorySkeleton();
                   }}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8D6F3F] hover:text-[#725830] self-start sm:self-auto cursor-pointer"
                 >
@@ -557,10 +632,13 @@ export function BrandsPage({
             >
               <button
                 type="button"
-                onClick={() => setActiveLetter('Todas')}
+                onClick={() => {
+                  setActiveLetter('Todas');
+                  triggerDirectorySkeleton();
+                }}
                 className={`px-3 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                   activeLetter === 'Todas'
-                    ? 'bg-[#151E38] text-white'
+                    ? 'bg-[#202B50] text-white'
                     : 'text-[#585D6E] hover:bg-[#F2EFE9] hover:text-[#151E38]'
                 }`}
               >
@@ -574,13 +652,16 @@ export function BrandsPage({
                     key={letter}
                     type="button"
                     disabled={!enabled}
-                    onClick={() => setActiveLetter(letter)}
+                    onClick={() => {
+                      setActiveLetter(letter);
+                      triggerDirectorySkeleton();
+                    }}
                     aria-pressed={selected}
                     className={`w-8 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors ${
                       selected
-                        ? 'bg-[#151E38] text-white cursor-pointer'
+                        ? 'bg-[#202B50] text-white cursor-pointer'
                         : enabled
-                          ? 'text-[#151E38] hover:bg-[#F2EFE9] cursor-pointer'
+                          ? 'text-[#202B50] hover:bg-[#F2EFE9] cursor-pointer'
                           : 'text-[#6B7080]/30 cursor-not-allowed'
                     }`}
                   >
@@ -593,7 +674,9 @@ export function BrandsPage({
         </div>
 
         {/* Alphabetically Grouped Brand Directory */}
-        {groupedBrands.length === 0 ? (
+        {isDirectoryLoading ? (
+          <BrandDirectorySkeleton />
+        ) : groupedBrands.length === 0 ? (
           <div className="bg-white border border-[#E6E2DA] rounded-[26px] py-16 px-6 text-center">
             <p className="text-xl font-semibold text-[#151E38]">
               No encontramos marcas que coincidan con tu búsqueda
@@ -607,8 +690,9 @@ export function BrandsPage({
                 setCategory('Todas');
                 setQuery('');
                 setActiveLetter('Todas');
+                triggerDirectorySkeleton();
               }}
-              className="mt-5 px-5 py-2.5 bg-[#151E38] text-white text-xs font-semibold rounded-full hover:bg-[#151E38]/90/90 transition-colors cursor-pointer"
+              className="mt-5 px-5 py-2.5 bg-[#202B50] text-white text-xs font-semibold rounded-full hover:bg-[#151E38] transition-colors cursor-pointer"
             >
               Ver todas las marcas
             </button>
@@ -660,23 +744,14 @@ export function BrandsPage({
                           <div className="pt-3.5 border-t border-[#F0EDE6] flex items-center justify-between gap-3">
                             <div className="flex items-center -space-x-2">
                               {brand.previewImages.map((imgUrl, i) => (
-                                <div
+                                <BrandPreviewThumb
                                   key={`${brand.slug}-img-${i}`}
-                                  className="w-9 h-9 rounded-full bg-white border border-[#E6E2DA] p-1 flex items-center justify-center overflow-hidden shadow-xs"
-                                >
-                                  <img
-                                    src={imgUrl}
-                                    alt=""
-                                    loading="lazy"
-                                    decoding="async"
-                                    referrerPolicy="no-referrer"
-                                    className="w-full h-full object-contain"
-                                  />
-                                </div>
+                                  src={imgUrl}
+                                />
                               ))}
                             </div>
 
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#151E38] group-hover:text-[#8D6F3F] transition-colors whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#202B50] group-hover:text-[#8D6F3F] transition-colors whitespace-nowrap">
                               <span>Explorar</span>
                               <ArrowRight
                                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

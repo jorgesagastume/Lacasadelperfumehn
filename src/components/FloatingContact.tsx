@@ -13,7 +13,7 @@ export function FloatingContact() {
         rel="noopener noreferrer"
         aria-label="Abrir Instagram de La Casa del Perfume"
         title="Instagram"
-        className="w-10 h-10 inline-flex items-center justify-center bg-white text-[#151E38] border border-[#E2E0DC] hover:border-[#151E38]/45 rounded-full shadow-md transition-[transform,border-color] duration-200 hover:-translate-y-0.5"
+        className="w-10 h-10 inline-flex items-center justify-center bg-white text-[#202B50] border border-[#E2E0DC] hover:border-[#202B50]/45 rounded-full shadow-md transition-[transform,border-color] duration-200 hover:-translate-y-0.5"
       >
         <InstagramIcon className="w-4 h-4" />
       </a>

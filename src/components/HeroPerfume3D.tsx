@@ -641,6 +641,8 @@ function buildBottleAssembly(
 export function HeroPerfume3D() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [fallbackActive, setFallbackActive] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [fallbackLoaded, setFallbackLoaded] = useState(false);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -1426,6 +1428,7 @@ export function HeroPerfume3D() {
     };
 
     renderer.render(scene, camera);
+    setSceneReady(true);
     if (isSoftwareGl) {
       afterDraw(tick);
     } else {
@@ -1457,19 +1460,39 @@ export function HeroPerfume3D() {
 
   if (fallbackActive) {
     return (
-      <img
-        src={HERO_IMAGE_URL}
-        alt="Frasco de perfume oscuro con detalles dorados rodeado de ámbar e incienso"
-        className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-[68%_center]"
-      />
+      <div className="absolute inset-0 w-full h-full bg-black">
+        {!fallbackLoaded && (
+          <div aria-hidden="true" className="absolute inset-0 skeleton-shimmer-dark" />
+        )}
+        <img
+          src={HERO_IMAGE_URL}
+          alt="Frasco de perfume oscuro con detalles dorados rodeado de ámbar e incienso"
+          onLoad={() => setFallbackLoaded(true)}
+          className={`absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-[68%_center] transition-opacity duration-500 ${
+            fallbackLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
     );
   }
 
   return (
-    <div
-      ref={mountRef}
-      aria-hidden="true"
-      className="absolute inset-0 w-full h-full select-none touch-pan-y bg-black"
-    />
+    <div aria-hidden="true" className="absolute inset-0 w-full h-full bg-black">
+      <div
+        ref={mountRef}
+        className="absolute inset-0 w-full h-full select-none touch-pan-y bg-black"
+      />
+      <div
+        className={`pointer-events-none absolute inset-0 flex items-start sm:items-center justify-center sm:justify-end px-8 pt-10 sm:pt-0 sm:pr-[12%] lg:pr-[16%] transition-opacity duration-500 ${
+          sceneReady ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <div className="flex flex-col items-center">
+          <div className="w-16 sm:w-20 h-11 sm:h-14 rounded-t-xl rounded-b-sm skeleton-shimmer-dark border border-white/10" />
+          <div className="w-9 sm:w-11 h-3 skeleton-shimmer-dark border-x border-white/10" />
+          <div className="w-32 sm:w-40 lg:w-44 h-44 sm:h-52 lg:h-56 rounded-2xl skeleton-shimmer-dark border border-white/10" />
+        </div>
+      </div>
+    </div>
   );
 }

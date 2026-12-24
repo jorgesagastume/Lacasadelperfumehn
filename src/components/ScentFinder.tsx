@@ -10,10 +10,44 @@ import {
   Sun,
   Wind,
 } from 'lucide-react';
-import { useMemo, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { formatLempiras } from '../config/contact';
 import { FRAGRANCES, type Fragrance } from '../data/fragrances';
 import type { CategoryFilter } from './CatalogSection';
+import { ScentFinderCardSkeleton } from './Skeleton';
+
+function ScentFinderThumb({ src, alt }: { src: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  return (
+    <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-xl">
+      {!loaded && (
+        <div aria-hidden="true" className="absolute inset-0 rounded-xl skeleton-shimmer" />
+      )}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-contain transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.08] ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
+  );
+}
 
 interface CuratedPick {
   id: string;
@@ -299,6 +333,28 @@ export function ScentFinder({
   onExploreMore,
 }: ScentFinderProps) {
   const [activeMoodId, setActiveMoodId] = useState<string>(SCENT_MOODS[0].id);
+  const [isSwitchingMood, setIsSwitchingMood] = useState(false);
+  const moodTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (moodTimerRef.current !== null) {
+        window.clearTimeout(moodTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleMoodSelect = (nextMoodId: string) => {
+    if (nextMoodId === activeMoodId) return;
+    setActiveMoodId(nextMoodId);
+    setIsSwitchingMood(true);
+    if (moodTimerRef.current !== null) {
+      window.clearTimeout(moodTimerRef.current);
+    }
+    moodTimerRef.current = window.setTimeout(() => {
+      setIsSwitchingMood(false);
+    }, 160);
+  };
 
   const activeMood =
     SCENT_MOODS.find((mood) => mood.id === activeMoodId) ?? SCENT_MOODS[0];
@@ -341,7 +397,7 @@ export function ScentFinder({
             <button
               type="button"
               onClick={() => onExploreMore(activeMood.filterQuery)}
-              className="inline-flex items-center gap-2 self-start lg:self-auto text-xs font-semibold text-[#151E38] hover:text-[#8D6F3F] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 self-start lg:self-auto text-xs font-semibold text-[#202B50] hover:text-[#8D6F3F] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{activeMood.ctaLabel}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -363,11 +419,11 @@ export function ScentFinder({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveMoodId(mood.id)}
+                  onClick={() => handleMoodSelect(mood.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border transition-[transform,background-color,color,border-color] duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#151E38] text-white border-[#151E38] shadow-[0_8px_20px_-10px_rgba(21,30,56,0.6)]'
-                      : 'bg-[#FAF9F6] text-[#151E38] border-[#E6E2DA] hover:border-[#C4AD80] hover:bg-[#F2EFE9]'
+                      ? 'bg-[#202B50] text-white border-[#202B50] shadow-[0_8px_20px_-10px_rgba(32,43,80,0.6)]'
+                      : 'bg-[#FAF9F6] text-[#202B50] border-[#E6E2DA] hover:border-[#C4AD80] hover:bg-[#F2EFE9]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -382,6 +438,16 @@ export function ScentFinder({
           </p>
 
           {/* 6 grounded recommendations per occasion */}
+          {isSwitchingMood ? (
+            <div
+              aria-label="Cargando recomendaciones"
+              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+            >
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <ScentFinderCardSkeleton key={idx} />
+              ))}
+            </div>
+          ) : (
           <div
             key={`recs-${activeMood.id}`}
             className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
@@ -403,13 +469,9 @@ export function ScentFinder({
                         aria-label={`Ver detalles de ${fragrance.fullTitle}`}
                         className="w-24 aspect-square rounded-2xl bg-white border border-[#ECE8E1] p-2.5 flex items-center justify-center shrink-0 cursor-pointer"
                       >
-                        <img
+                        <ScentFinderThumb
                           src={fragrance.imageUrl}
                           alt={fragrance.fullTitle}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]"
                         />
                       </button>
 
@@ -430,7 +492,7 @@ export function ScentFinder({
                             className={`p-1 -m-1 rounded-full transition-colors cursor-pointer ${
                               isFav
                                 ? 'text-[#B84C65]'
-                                : 'text-[#6B7080]/70 hover:text-[#151E38]'
+                                : 'text-[#6B7080]/70 hover:text-[#202B50]'
                             }`}
                           >
                             <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
@@ -473,7 +535,7 @@ export function ScentFinder({
                     </div>
 
                     {qty > 0 ? (
-                      <div className="inline-flex items-center h-9 bg-[#151E38] text-white rounded-full px-1">
+                      <div className="inline-flex items-center h-9 bg-[#202B50] text-white rounded-full px-1">
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(fragrance.id, -1)}
@@ -498,7 +560,7 @@ export function ScentFinder({
                       <button
                         type="button"
                         onClick={() => onAddToCart(fragrance)}
-                        className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#151E38] hover:bg-[#151E38]/90/90 text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-95 cursor-pointer whitespace-nowrap"
+                        className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#202B50] hover:bg-[#151E38] text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-95 cursor-pointer whitespace-nowrap"
                       >
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Lo quiero</span>
@@ -509,6 +571,7 @@ export function ScentFinder({
               );
             })}
           </div>
+          )}
         </div>
       </div>
     </section>

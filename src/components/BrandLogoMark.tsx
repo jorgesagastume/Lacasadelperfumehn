@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BrandEntry } from '../data/brands';
 
 interface BrandLogoMarkProps {
@@ -9,10 +9,15 @@ interface BrandLogoMarkProps {
 export function BrandLogoMark({ brand, size = 'card' }: BrandLogoMarkProps) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    setLoaded(false);
     setFailed(false);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
   }, [brand.logoUrl]);
 
   const isHero = size === 'hero';
@@ -28,12 +33,13 @@ export function BrandLogoMark({ brand, size = 'card' }: BrandLogoMarkProps) {
         {!loaded && (
           <div
             aria-hidden="true"
-            className={`rounded-xl bg-[#ECE8E1] animate-pulse ${
+            className={`rounded-xl skeleton-shimmer ${
               isHero ? 'w-36 h-10' : 'w-24 h-7'
             }`}
           />
         )}
         <img
+          ref={imgRef}
           src={brand.logoUrl}
           alt={`Logotipo oficial de ${brand.name}`}
           loading={isHero ? 'eager' : 'lazy'}
@@ -44,7 +50,7 @@ export function BrandLogoMark({ brand, size = 'card' }: BrandLogoMarkProps) {
             isHero
               ? 'max-h-14 sm:max-h-16'
               : 'max-h-9 sm:max-h-10 group-hover:scale-[1.045]'
-          } ${loaded ? 'opacity-100' : 'opacity-0 absolute'}`}
+          } ${loaded ? 'opacity-100' : 'opacity-0 absolute pointer-events-none'}`}
         />
       </div>
     );

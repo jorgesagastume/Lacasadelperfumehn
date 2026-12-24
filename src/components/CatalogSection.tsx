@@ -287,8 +287,8 @@ export function CatalogSection({
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-7 border-b border-[#E6E2DA]">
-            <div className="space-y-2.5">
-              <div className="h-3 w-32 rounded-full skeleton-shimmer" />
+            <div className="space-y-2.5 min-w-0 flex-1">
+              <div className="h-3 w-32 max-w-full rounded-full skeleton-shimmer" />
               <div className="h-9 sm:h-10 w-72 max-w-full rounded-xl skeleton-shimmer" />
               <div className="h-4 w-80 max-w-full rounded-full skeleton-shimmer" />
             </div>

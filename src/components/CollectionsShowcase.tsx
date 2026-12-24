@@ -127,18 +127,18 @@ export function CollectionsShowcase({
             {COLLECTIONS.map((col) => (
               <div
                 key={col.category}
-                className={`rounded-[26px] ${col.bgClass} border border-[#E6E2DA] p-6 sm:p-7 flex items-center justify-between gap-4`}
+                className={`rounded-[26px] ${col.bgClass} border border-[#E6E2DA] p-6 sm:p-7 flex items-center justify-between gap-4 sm:gap-5 overflow-hidden`}
               >
-                <div className="flex flex-col justify-between h-full min-h-[140px] flex-1 min-w-0">
-                  <div className="space-y-2.5">
-                    <div className="h-3 w-24 rounded-full skeleton-shimmer" />
-                    <div className="h-6 w-40 rounded-lg skeleton-shimmer" />
-                    <div className="space-y-1.5 pt-1">
-                      <div className="h-3 w-48 max-w-full rounded-full skeleton-shimmer" />
-                      <div className="h-3 w-36 max-w-full rounded-full skeleton-shimmer" />
+                <div className="flex flex-col justify-between self-stretch min-h-[144px] flex-1 min-w-0 overflow-hidden pr-1">
+                  <div className="space-y-2.5 w-full">
+                    <div className="h-3 w-2/3 max-w-[100px] rounded-full skeleton-shimmer" />
+                    <div className="h-6 w-11/12 max-w-[160px] rounded-lg skeleton-shimmer" />
+                    <div className="space-y-2 pt-1.5 w-full">
+                      <div className="h-3 w-full max-w-[190px] rounded-full skeleton-shimmer" />
+                      <div className="h-3 w-4/5 max-w-[150px] rounded-full skeleton-shimmer" />
                     </div>
                   </div>
-                  <div className="h-3.5 w-28 rounded-full skeleton-shimmer mt-5" />
+                  <div className="h-3.5 w-3/4 max-w-[116px] rounded-full skeleton-shimmer mt-5" />
                 </div>
                 <div className="w-24 sm:w-28 lg:w-32 aspect-[4/5] shrink-0 rounded-2xl bg-white/80 p-2.5 flex items-center justify-center">
                   <div className="w-full h-full rounded-xl skeleton-shimmer" />
@@ -148,15 +148,15 @@ export function CollectionsShowcase({
           </div>
 
           {onOpenBrands && (
-            <div className="rounded-[26px] bg-white border border-[#E6E2DA] px-6 py-5 sm:px-8 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-2.5 flex-1 max-w-xl">
-                <div className="h-3 w-36 rounded-full skeleton-shimmer" />
-                <div className="h-6 w-80 max-w-full rounded-lg skeleton-shimmer" />
-                <div className="h-3.5 w-96 max-w-full rounded-full skeleton-shimmer" />
+            <div className="rounded-[26px] bg-white border border-[#E6E2DA] px-6 py-6 sm:px-8 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2.5 flex-1 min-w-0 max-w-xl">
+                <div className="h-3 w-40 max-w-full rounded-full skeleton-shimmer" />
+                <div className="h-6 w-full max-w-[340px] rounded-lg skeleton-shimmer" />
+                <div className="h-3.5 w-11/12 max-w-[420px] rounded-full skeleton-shimmer" />
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-6 shrink-0">
-                <div className="hidden sm:flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-5 shrink-0">
+                <div className="hidden xl:flex items-center gap-2">
                   {Array.from({ length: 6 }).map((_, idx) => (
                     <div
                       key={idx}
@@ -164,7 +164,15 @@ export function CollectionsShowcase({
                     />
                   ))}
                 </div>
-                <div className="h-10 w-44 rounded-full skeleton-shimmer" />
+                <div className="hidden sm:flex xl:hidden items-center gap-2">
+                  {Array.from({ length: 4 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="w-16 h-11 rounded-xl skeleton-shimmer"
+                    />
+                  ))}
+                </div>
+                <div className="h-10 w-44 max-w-full rounded-full skeleton-shimmer shrink-0" />
               </div>
             </div>
           )}

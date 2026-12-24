@@ -33,9 +33,9 @@ export function EditorialHero({ isLoading = false }: EditorialHeroProps) {
           <div className="pointer-events-none relative z-10 w-full px-6 pb-9 pt-72 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
             {isLoading ? (
               <div aria-label="Cargando presentación" className="max-w-md sm:max-w-[360px] lg:max-w-[465px] space-y-5 sm:space-y-6">
-                <div className="h-3 w-48 rounded-full skeleton-shimmer-dark" />
+                <div className="h-3 w-48 max-w-full rounded-full skeleton-shimmer-dark" />
                 <div className="space-y-3">
-                  <div className="h-10 sm:h-12 w-60 sm:w-72 rounded-2xl skeleton-shimmer-dark" />
+                  <div className="h-10 sm:h-12 w-60 sm:w-72 max-w-full rounded-2xl skeleton-shimmer-dark" />
                   <div className="h-10 sm:h-12 w-72 sm:w-88 max-w-full rounded-2xl skeleton-shimmer-dark" />
                 </div>
                 <div className="space-y-2 pt-1">

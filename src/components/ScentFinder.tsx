@@ -386,12 +386,12 @@ export function ScentFinder({
           {isLoading ? (
             <>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 border-b border-[#EFECE6]">
-                <div className="max-w-xl w-full space-y-2.5">
-                  <div className="h-3 w-36 rounded-full skeleton-shimmer" />
+                <div className="max-w-xl w-full min-w-0 space-y-2.5">
+                  <div className="h-3 w-36 max-w-full rounded-full skeleton-shimmer" />
                   <div className="h-8 sm:h-9 w-80 max-w-full rounded-xl skeleton-shimmer" />
                   <div className="h-4 w-96 max-w-full rounded-full skeleton-shimmer" />
                 </div>
-                <div className="h-4 w-40 rounded-full skeleton-shimmer self-start lg:self-auto" />
+                <div className="h-4 w-40 max-w-full rounded-full skeleton-shimmer self-start lg:self-auto shrink-0" />
               </div>
 
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-6">

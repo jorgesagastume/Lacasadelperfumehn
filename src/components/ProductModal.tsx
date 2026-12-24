@@ -210,15 +210,15 @@ export function ProductModal({
                   <div className="mt-5 space-y-2.5 pt-4 border-t border-[#E2E0DC]/80">
                     <div className="grid grid-cols-[72px_1fr] gap-2">
                       <div className="h-3 w-12 rounded-full skeleton-shimmer" />
-                      <div className="h-3 w-48 rounded-full skeleton-shimmer" />
+                      <div className="h-3 w-4/5 max-w-[200px] rounded-full skeleton-shimmer" />
                     </div>
                     <div className="grid grid-cols-[72px_1fr] gap-2">
                       <div className="h-3 w-14 rounded-full skeleton-shimmer" />
-                      <div className="h-3 w-56 rounded-full skeleton-shimmer" />
+                      <div className="h-3 w-11/12 max-w-[230px] rounded-full skeleton-shimmer" />
                     </div>
                     <div className="grid grid-cols-[72px_1fr] gap-2">
                       <div className="h-3 w-12 rounded-full skeleton-shimmer" />
-                      <div className="h-3 w-44 rounded-full skeleton-shimmer" />
+                      <div className="h-3 w-3/4 max-w-[180px] rounded-full skeleton-shimmer" />
                     </div>
                   </div>
                 </div>

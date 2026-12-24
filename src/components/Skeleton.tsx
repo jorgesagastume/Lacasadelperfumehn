@@ -18,12 +18,12 @@ export function ProductCardSkeleton() {
         <div className="h-3 w-3/5 rounded-full skeleton-shimmer" />
 
         <div className="mt-2 pt-3.5 border-t border-[#E2E0DC]/90 flex items-center justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="h-4 w-20 rounded-full skeleton-shimmer" />
-            <div className="h-2.5 w-24 rounded-full skeleton-shimmer" />
+          <div className="space-y-1.5 min-w-0 flex-1">
+            <div className="h-4 w-20 max-w-full rounded-full skeleton-shimmer" />
+            <div className="h-2.5 w-24 max-w-full rounded-full skeleton-shimmer" />
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <div className="w-9 h-9 rounded-full skeleton-shimmer" />
             <div className="h-9 w-22 rounded-full skeleton-shimmer" />
           </div>
@@ -112,22 +112,22 @@ export function BrandDetailSkeleton() {
     <div aria-label="Cargando colección de la marca" className="space-y-8">
       <div className="bg-white border border-[#E6E2DA] rounded-[30px] sm:rounded-[36px] p-6 sm:p-10 space-y-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div className="w-48 h-28 rounded-[24px] skeleton-shimmer shrink-0" />
-          <div className="space-y-3 flex-1 w-full">
-            <div className="h-3 w-32 rounded-full skeleton-shimmer" />
-            <div className="h-9 w-56 rounded-full skeleton-shimmer" />
+          <div className="w-48 max-w-full h-28 rounded-[24px] skeleton-shimmer shrink-0" />
+          <div className="space-y-3 flex-1 min-w-0 w-full">
+            <div className="h-3 w-32 max-w-full rounded-full skeleton-shimmer" />
+            <div className="h-9 w-56 max-w-full rounded-full skeleton-shimmer" />
             <div className="h-4 w-80 max-w-full rounded-full skeleton-shimmer" />
             <div className="h-4 w-52 max-w-full rounded-full skeleton-shimmer" />
           </div>
         </div>
 
         <div className="pt-6 border-t border-[#EFECE6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-9 w-20 rounded-full skeleton-shimmer" />
+              <div key={i} className="h-9 w-20 rounded-full skeleton-shimmer shrink-0" />
             ))}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 lg:w-[420px]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-[420px]">
             <div className="h-10 rounded-full skeleton-shimmer" />
             <div className="h-10 rounded-full skeleton-shimmer" />
             <div className="h-10 rounded-full skeleton-shimmer" />

@@ -82,15 +82,15 @@ export function HowToOrder({ isLoading = false }: HowToOrderProps) {
             id="contacto"
             className="scroll-mt-24 mt-14 pt-10 border-t border-white/12 flex flex-col sm:flex-row sm:items-end justify-between gap-6"
           >
-            <div className="max-w-lg w-full space-y-2.5">
-              <div className="h-3 w-40 rounded-full skeleton-shimmer-dark" />
+            <div className="max-w-lg w-full min-w-0 space-y-2.5">
+              <div className="h-3 w-40 max-w-full rounded-full skeleton-shimmer-dark" />
               <div className="h-7 w-80 max-w-full rounded-xl skeleton-shimmer-dark" />
-              <div className="h-7 w-56 rounded-xl skeleton-shimmer-dark" />
+              <div className="h-7 w-56 max-w-full rounded-xl skeleton-shimmer-dark" />
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <div className="h-10 w-44 rounded-full skeleton-shimmer-dark" />
-              <div className="h-10 w-32 rounded-full skeleton-shimmer-dark" />
+              <div className="h-10 w-44 max-w-full rounded-full skeleton-shimmer-dark" />
+              <div className="h-10 w-32 max-w-full rounded-full skeleton-shimmer-dark" />
             </div>
           </div>
         </div>

@@ -41,6 +41,7 @@ interface CatalogSectionProps {
   onAddToCart: (fragrance: Fragrance) => void;
   onUpdateQuantity: (id: string, delta: number) => void;
   onSelectFragrance: (fragrance: Fragrance, orderedList: Fragrance[]) => void;
+  isLoading?: boolean;
 }
 
 function getPageItems(current: number, total: number): Array<number | 'ellipsis'> {
@@ -67,6 +68,7 @@ export function CatalogSection({
   onAddToCart,
   onUpdateQuantity,
   onSelectFragrance,
+  isLoading = false,
 }: CatalogSectionProps) {
   const [category, setCategory] = useState<CategoryFilter>('Todos');
   const [query, setQuery] = useState('');
@@ -275,6 +277,62 @@ export function CatalogSection({
   };
 
   const gridKey = `${category}-${deferredQuery}-${brand}-${gender}-${priceRange}-${sortBy}-${safePage}`;
+
+  if (isLoading) {
+    return (
+      <section
+        id="catalogo"
+        aria-label="Cargando catálogo de fragancias"
+        className="scroll-mt-20 py-10 sm:py-14 lg:py-16 border-t border-[#E6E2DA]"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-7 border-b border-[#E6E2DA]">
+            <div className="space-y-2.5">
+              <div className="h-3 w-32 rounded-full skeleton-shimmer" />
+              <div className="h-9 sm:h-10 w-72 max-w-full rounded-xl skeleton-shimmer" />
+              <div className="h-4 w-80 max-w-full rounded-full skeleton-shimmer" />
+            </div>
+
+            <div className="inline-flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="h-9 w-24 rounded-full skeleton-shimmer shrink-0"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-6 pb-4 space-y-3">
+            <div className="h-11 w-full rounded-full skeleton-shimmer" />
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="h-6 w-16 rounded-full skeleton-shimmer shrink-0"
+                />
+              ))}
+            </div>
+            <div className="hidden md:grid grid-cols-4 gap-3 pt-1">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div key={idx} className="h-11 rounded-full skeleton-shimmer" />
+              ))}
+            </div>
+          </div>
+
+          <div className="pb-6">
+            <div className="h-3.5 w-80 max-w-full rounded-full skeleton-shimmer" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-9">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <ProductCardSkeleton key={idx} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -497,15 +555,19 @@ export function CatalogSection({
 
         {/* Subtle helpful hint instead of numeric counter */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 text-xs text-[#585D6E]">
-          <p>
-            {filtered.length === 0
-              ? category === 'Favoritos'
-                ? 'Todavía no guardaste favoritos'
-                : 'Sin coincidencias con tu búsqueda actual'
-              : category === 'Favoritos'
-                ? 'Tus perfumes guardados para comparar y pedir cuando querás'
-                : 'Tocá cualquier fragancia para conocer sus notas y pedirla por WhatsApp'}
-          </p>
+          {isGridLoading ? (
+            <div className="h-3.5 w-72 max-w-full rounded-full skeleton-shimmer" />
+          ) : (
+            <p>
+              {filtered.length === 0
+                ? category === 'Favoritos'
+                  ? 'Todavía no guardaste favoritos'
+                  : 'Sin coincidencias con tu búsqueda actual'
+                : category === 'Favoritos'
+                  ? 'Tus perfumes guardados para comparar y pedir cuando querás'
+                  : 'Tocá cualquier fragancia para conocer sus notas y pedirla por WhatsApp'}
+            </p>
+          )}
 
           {hasActiveFilters && (
             <button

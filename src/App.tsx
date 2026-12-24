@@ -82,7 +82,13 @@ export default function App() {
     null
   );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsInitialLoading(false), 450);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const syncRoute = () => setRoute(parseRouteFromLocation());
@@ -322,6 +328,7 @@ export default function App() {
         onNavigate={navigateTo}
         onOpenCart={() => setDrawerOpen(true)}
         onOpenFavorites={() => handleQuickExplore({ category: 'Favoritos' })}
+        isLoading={isInitialLoading}
       />
 
       <main className="flex-1">
@@ -335,13 +342,15 @@ export default function App() {
             onAddToCart={(f) => handleAddMultiple(f, 1)}
             onUpdateQuantity={handleUpdateQuantity}
             onOpenFragrance={handleSelectFragrance}
+            isLoading={isInitialLoading}
           />
         ) : (
           <>
-            <EditorialHero />
+            <EditorialHero isLoading={isInitialLoading} />
             <CollectionsShowcase
               onSelectCategory={handleQuickExplore}
               onOpenBrands={() => navigateTo('brands')}
+              isLoading={isInitialLoading}
             />
             <ScentFinder
               cartQuantities={cartQuantities}
@@ -351,6 +360,7 @@ export default function App() {
               onUpdateQuantity={handleUpdateQuantity}
               onOpenDetails={handleSelectFragrance}
               onExploreMore={handleQuickExplore}
+              isLoading={isInitialLoading}
             />
             <CatalogSection
               cartQuantities={cartQuantities}
@@ -360,13 +370,14 @@ export default function App() {
               onAddToCart={(f) => handleAddMultiple(f, 1)}
               onUpdateQuantity={handleUpdateQuantity}
               onSelectFragrance={handleSelectFragrance}
+              isLoading={isInitialLoading}
             />
-            <HowToOrder />
+            <HowToOrder isLoading={isInitialLoading} />
           </>
         )}
       </main>
 
-      <Footer onNavigate={navigateTo} />
+      <Footer onNavigate={navigateTo} isLoading={isInitialLoading} />
 
       <FloatingContact />
 

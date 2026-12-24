@@ -136,6 +136,7 @@ interface BrandsPageProps {
   onAddToCart: (fragrance: Fragrance) => void;
   onUpdateQuantity: (id: string, delta: number) => void;
   onOpenFragrance: (fragrance: Fragrance, orderedList: Fragrance[]) => void;
+  isLoading?: boolean;
 }
 
 export function BrandsPage({
@@ -147,6 +148,7 @@ export function BrandsPage({
   onAddToCart,
   onUpdateQuantity,
   onOpenFragrance,
+  isLoading = false,
 }: BrandsPageProps) {
   const [category, setCategory] = useState<BrandCategoryFilter>('Todas');
   const [query, setQuery] = useState('');
@@ -320,20 +322,27 @@ export function BrandsPage({
     return (
       <section className="pt-6 pb-16 sm:pt-10 sm:pb-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <nav aria-label="Migas de pan" className="mb-6 flex items-center gap-2 text-xs text-[#6B7080]">
-            <a
-              href="/marcas"
-              onClick={handleBackToBrands}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#202B50] hover:text-[#8D6F3F] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Nuestras marcas</span>
-            </a>
-            <span aria-hidden="true" className="opacity-45">/</span>
-            <span className="text-[#585D6E] truncate">{selectedBrand.name}</span>
-          </nav>
+          {isLoading ? (
+            <div className="mb-6 flex items-center gap-2">
+              <div className="h-3.5 w-32 rounded-full skeleton-shimmer" />
+              <div className="h-3.5 w-24 rounded-full skeleton-shimmer" />
+            </div>
+          ) : (
+            <nav aria-label="Migas de pan" className="mb-6 flex items-center gap-2 text-xs text-[#6B7080]">
+              <a
+                href="/marcas"
+                onClick={handleBackToBrands}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#202B50] hover:text-[#8D6F3F] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Nuestras marcas</span>
+              </a>
+              <span aria-hidden="true" className="opacity-45">/</span>
+              <span className="text-[#585D6E] truncate">{selectedBrand.name}</span>
+            </nav>
+          )}
 
-          {isTransitioning ? (
+          {isLoading || isTransitioning ? (
             <BrandDetailSkeleton />
           ) : (
             <div className="animate-[carouselFadeIn_260ms_ease-out]">
@@ -531,152 +540,190 @@ export function BrandsPage({
   return (
     <section className="pt-6 pb-16 sm:pt-10 sm:pb-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Editorial Directory Header */}
-        <div className="bg-white border border-[#E6E2DA] rounded-[30px] sm:rounded-[36px] p-6 sm:p-10 mb-10 shadow-[0_20px_54px_-34px_rgba(21,30,56,0.14)]">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8D6F3F]">
-                Directorio de perfumería
-              </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.03em] text-[#151E38] mt-1.5 balance">
-                Nuestras marcas
-              </h1>
-              <p className="text-sm sm:text-[15px] text-[#585D6E] mt-2.5 leading-relaxed">
-                Descubre las casas de perfumería que forman parte de nuestra colección.
-              </p>
+        {isLoading ? (
+          <>
+            <div className="bg-white border border-[#E6E2DA] rounded-[30px] sm:rounded-[36px] p-6 sm:p-10 mb-10 shadow-[0_20px_54px_-34px_rgba(21,30,56,0.14)]">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div className="max-w-2xl w-full space-y-3">
+                  <div className="h-3 w-40 rounded-full skeleton-shimmer" />
+                  <div className="h-10 sm:h-11 w-72 max-w-full rounded-xl skeleton-shimmer" />
+                  <div className="h-4 w-96 max-w-full rounded-full skeleton-shimmer" />
+                </div>
+
+                <div className="inline-flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
+                  {Array.from({ length: 4 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="h-9 w-24 rounded-full skeleton-shimmer shrink-0"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7 pt-6 border-t border-[#EFECE6] space-y-5">
+                <div className="h-11 w-full max-w-md rounded-full skeleton-shimmer" />
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                  <div className="h-8 w-16 rounded-full skeleton-shimmer shrink-0" />
+                  {Array.from({ length: 14 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="w-8 h-8 rounded-full skeleton-shimmer shrink-0"
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div
-              role="tablist"
-              aria-label="Filtrar marcas por categoría"
-              className="inline-flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full"
-            >
-              {CATEGORIES.map((item) => {
-                const active = category === item;
-                return (
+            <BrandDirectorySkeleton />
+          </>
+        ) : (
+          <>
+            {/* Editorial Directory Header */}
+            <div className="bg-white border border-[#E6E2DA] rounded-[30px] sm:rounded-[36px] p-6 sm:p-10 mb-10 shadow-[0_20px_54px_-34px_rgba(21,30,56,0.14)]">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div className="max-w-2xl">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8D6F3F]">
+                    Directorio de perfumería
+                  </p>
+                  <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.03em] text-[#151E38] mt-1.5 balance">
+                    Nuestras marcas
+                  </h1>
+                  <p className="text-sm sm:text-[15px] text-[#585D6E] mt-2.5 leading-relaxed">
+                    Descubre las casas de perfumería que forman parte de nuestra colección.
+                  </p>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Filtrar marcas por categoría"
+                  className="inline-flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full"
+                >
+                  {CATEGORIES.map((item) => {
+                    const active = category === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setCategory(item);
+                          setActiveLetter('Todas');
+                          triggerDirectorySkeleton();
+                        }}
+                        className={`px-4 py-2 text-xs sm:text-[13px] font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-[#202B50] text-white border-[#202B50]'
+                            : 'bg-[#FAF9F6] text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Search + Full A–Z Filter Bar */}
+              <div className="mt-7 pt-6 border-t border-[#EFECE6] space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="relative flex-1 max-w-md">
+                    <Search
+                      className="w-4 h-4 text-[#6B7080] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      value={query}
+                      onChange={(e) => {
+                        setQuery(e.target.value);
+                        setActiveLetter('Todas');
+                      }}
+                      placeholder="Buscar marca por nombre..."
+                      aria-label="Buscar marca por nombre"
+                      className="w-full h-11 pl-11 pr-9 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-sm text-[#21263A] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
+                    />
+                    {query && (
+                      <button
+                        type="button"
+                        onClick={() => setQuery('')}
+                        aria-label="Limpiar búsqueda"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#202B50] rounded-full cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  {(category !== 'Todas' || query.trim() || activeLetter !== 'Todas') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCategory('Todas');
+                        setQuery('');
+                        setActiveLetter('Todas');
+                        triggerDirectorySkeleton();
+                      }}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8D6F3F] hover:text-[#725830] self-start sm:self-auto cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Limpiar filtros</span>
+                    </button>
+                  )}
+                </div>
+
+                <div
+                  role="group"
+                  aria-label="Filtro alfabético A-Z"
+                  className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1"
+                >
                   <button
-                    key={item}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
                     onClick={() => {
-                      setCategory(item);
                       setActiveLetter('Todas');
                       triggerDirectorySkeleton();
                     }}
-                    className={`px-4 py-2 text-xs sm:text-[13px] font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-[#202B50] text-white border-[#202B50]'
-                        : 'bg-[#FAF9F6] text-[#202B50] border-[#E2E0DC] hover:border-[#202B50]/45'
+                    className={`px-3 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                      activeLetter === 'Todas'
+                        ? 'bg-[#202B50] text-white'
+                        : 'text-[#585D6E] hover:bg-[#F2EFE9] hover:text-[#151E38]'
                     }`}
                   >
-                    {item}
+                    Todas
                   </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Search + Full A–Z Filter Bar */}
-          <div className="mt-7 pt-6 border-t border-[#EFECE6] space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="relative flex-1 max-w-md">
-                <Search
-                  className="w-4 h-4 text-[#6B7080] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setActiveLetter('Todas');
-                  }}
-                  placeholder="Buscar marca por nombre..."
-                  aria-label="Buscar marca por nombre"
-                  className="w-full h-11 pl-11 pr-9 bg-[#FAF9F6] border border-[#E2E0DC] rounded-full text-sm text-[#21263A] placeholder:text-[#6B7080]/80 focus:border-[#8D6F3F] focus:outline-none transition-colors"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery('')}
-                    aria-label="Limpiar búsqueda"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B7080] hover:text-[#202B50] rounded-full cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                  {FULL_ALPHABET.map((letter) => {
+                    const enabled = lettersWithBrands.has(letter);
+                    const selected = activeLetter === letter;
+                    return (
+                      <button
+                        key={letter}
+                        type="button"
+                        disabled={!enabled}
+                        onClick={() => {
+                          setActiveLetter(letter);
+                          triggerDirectorySkeleton();
+                        }}
+                        aria-pressed={selected}
+                        className={`w-8 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors ${
+                          selected
+                            ? 'bg-[#202B50] text-white cursor-pointer'
+                            : enabled
+                              ? 'text-[#202B50] hover:bg-[#F2EFE9] cursor-pointer'
+                              : 'text-[#6B7080]/30 cursor-not-allowed'
+                        }`}
+                      >
+                        {letter}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-
-              {(category !== 'Todas' || query.trim() || activeLetter !== 'Todas') && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCategory('Todas');
-                    setQuery('');
-                    setActiveLetter('Todas');
-                    triggerDirectorySkeleton();
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8D6F3F] hover:text-[#725830] self-start sm:self-auto cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Limpiar filtros</span>
-                </button>
-              )}
             </div>
 
-            <div
-              role="group"
-              aria-label="Filtro alfabético A-Z"
-              className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1"
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveLetter('Todas');
-                  triggerDirectorySkeleton();
-                }}
-                className={`px-3 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
-                  activeLetter === 'Todas'
-                    ? 'bg-[#202B50] text-white'
-                    : 'text-[#585D6E] hover:bg-[#F2EFE9] hover:text-[#151E38]'
-                }`}
-              >
-                Todas
-              </button>
-              {FULL_ALPHABET.map((letter) => {
-                const enabled = lettersWithBrands.has(letter);
-                const selected = activeLetter === letter;
-                return (
-                  <button
-                    key={letter}
-                    type="button"
-                    disabled={!enabled}
-                    onClick={() => {
-                      setActiveLetter(letter);
-                      triggerDirectorySkeleton();
-                    }}
-                    aria-pressed={selected}
-                    className={`w-8 h-8 rounded-full text-xs font-semibold shrink-0 transition-colors ${
-                      selected
-                        ? 'bg-[#202B50] text-white cursor-pointer'
-                        : enabled
-                          ? 'text-[#202B50] hover:bg-[#F2EFE9] cursor-pointer'
-                          : 'text-[#6B7080]/30 cursor-not-allowed'
-                    }`}
-                  >
-                    {letter}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Alphabetically Grouped Brand Directory */}
-        {isDirectoryLoading ? (
-          <BrandDirectorySkeleton />
-        ) : groupedBrands.length === 0 ? (
+            {/* Alphabetically Grouped Brand Directory */}
+            {isDirectoryLoading ? (
+              <BrandDirectorySkeleton />
+            ) : groupedBrands.length === 0 ? (
           <div className="bg-white border border-[#E6E2DA] rounded-[26px] py-16 px-6 text-center">
             <p className="text-xl font-semibold text-[#151E38]">
               No encontramos marcas que coincidan con tu búsqueda
@@ -767,6 +814,8 @@ export function BrandsPage({
               </section>
             ))}
           </div>
+        )}
+          </>
         )}
       </div>
     </section>

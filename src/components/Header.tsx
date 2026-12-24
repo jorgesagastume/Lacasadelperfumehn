@@ -10,6 +10,7 @@ interface HeaderProps {
   activePage: AppPage;
   cartCount: number;
   favoritesCount: number;
+  isLoading?: boolean;
   onNavigate: (page: AppPage, sectionId?: string) => void;
   onOpenCart: () => void;
   onOpenFavorites: () => void;
@@ -27,6 +28,7 @@ export function Header({
   activePage,
   cartCount,
   favoritesCount,
+  isLoading = false,
   onNavigate,
   onOpenCart,
   onOpenFavorites,
@@ -93,24 +95,32 @@ export function Header({
             aria-label="Navegación principal"
             className="hidden md:flex items-center gap-7 lg:gap-8 text-[13px] font-medium text-[#585D6E]"
           >
-            {NAV_ITEMS.map((item) => {
-              const isCurrent = item.page === 'brands' && activePage === 'brands';
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => onNavigate(item.page, item.sectionId)}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  className={`relative py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-[#C4AD80] after:transition-all after:duration-200 ${
-                    isCurrent
-                      ? 'text-[#151E38] font-semibold after:w-full'
-                      : 'hover:text-[#202B50] after:w-0 hover:after:w-full'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+            {isLoading
+              ? Array.from({ length: 5 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    aria-hidden="true"
+                    className="h-3.5 w-16 rounded-full skeleton-shimmer"
+                  />
+                ))
+              : NAV_ITEMS.map((item) => {
+                  const isCurrent = item.page === 'brands' && activePage === 'brands';
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => onNavigate(item.page, item.sectionId)}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={`relative py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-[#C4AD80] after:transition-all after:duration-200 ${
+                        isCurrent
+                          ? 'text-[#151E38] font-semibold after:w-full'
+                          : 'hover:text-[#202B50] after:w-0 hover:after:w-full'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">

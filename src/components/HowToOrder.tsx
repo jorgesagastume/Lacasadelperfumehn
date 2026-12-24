@@ -33,7 +33,71 @@ const ROADMAP_STEPS = [
   },
 ];
 
-export function HowToOrder() {
+interface HowToOrderProps {
+  isLoading?: boolean;
+}
+
+export function HowToOrder({ isLoading = false }: HowToOrderProps) {
+  if (isLoading) {
+    return (
+      <section
+        id="como-pedir"
+        aria-label="Cargando pasos de compra"
+        className="scroll-mt-20 bg-[#151E38] text-white py-20 lg:py-24"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="max-w-2xl space-y-3">
+            <div className="h-3 w-28 rounded-full skeleton-shimmer-dark" />
+            <div className="h-9 sm:h-10 w-80 max-w-full rounded-xl skeleton-shimmer-dark" />
+            <div className="space-y-1.5 pt-1">
+              <div className="h-4 w-96 max-w-full rounded-full skeleton-shimmer-dark" />
+              <div className="h-4 w-64 max-w-full rounded-full skeleton-shimmer-dark" />
+            </div>
+          </div>
+
+          <div className="relative mt-12">
+            <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
+              {ROADMAP_STEPS.map((item) => (
+                <li
+                  key={item.step}
+                  className="relative pl-14 sm:pl-0 flex flex-col items-start"
+                >
+                  <div className="absolute left-0 top-0 sm:static sm:mb-5">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full skeleton-shimmer-dark" />
+                  </div>
+                  <div className="w-full flex-1 rounded-3xl bg-white/[0.045] border border-white/10 p-5 sm:p-6 space-y-3">
+                    <div className="h-3 w-16 rounded-full skeleton-shimmer-dark" />
+                    <div className="h-5 w-40 rounded-lg skeleton-shimmer-dark" />
+                    <div className="space-y-1.5 pt-0.5">
+                      <div className="h-3.5 w-full rounded-full skeleton-shimmer-dark" />
+                      <div className="h-3.5 w-5/6 rounded-full skeleton-shimmer-dark" />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div
+            id="contacto"
+            className="scroll-mt-24 mt-14 pt-10 border-t border-white/12 flex flex-col sm:flex-row sm:items-end justify-between gap-6"
+          >
+            <div className="max-w-lg w-full space-y-2.5">
+              <div className="h-3 w-40 rounded-full skeleton-shimmer-dark" />
+              <div className="h-7 w-80 max-w-full rounded-xl skeleton-shimmer-dark" />
+              <div className="h-7 w-56 rounded-xl skeleton-shimmer-dark" />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="h-10 w-44 rounded-full skeleton-shimmer-dark" />
+              <div className="h-10 w-32 rounded-full skeleton-shimmer-dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="como-pedir"

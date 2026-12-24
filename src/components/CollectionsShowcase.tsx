@@ -96,11 +96,13 @@ const FEATURED_BRAND_SLUGS = [
 interface CollectionsShowcaseProps {
   onSelectCategory: (filter: { category?: CategoryFilter; query?: string }) => void;
   onOpenBrands?: () => void;
+  isLoading?: boolean;
 }
 
 export function CollectionsShowcase({
   onSelectCategory,
   onOpenBrands,
+  isLoading = false,
 }: CollectionsShowcaseProps) {
   const imageMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -116,6 +118,60 @@ export function CollectionsShowcase({
       (entry): entry is NonNullable<typeof entry> => Boolean(entry)
     );
   }, []);
+
+  if (isLoading) {
+    return (
+      <section aria-label="Cargando colecciones destacadas" className="py-6 sm:py-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {COLLECTIONS.map((col) => (
+              <div
+                key={col.category}
+                className={`rounded-[26px] ${col.bgClass} border border-[#E6E2DA] p-6 sm:p-7 flex items-center justify-between gap-4`}
+              >
+                <div className="flex flex-col justify-between h-full min-h-[140px] flex-1 min-w-0">
+                  <div className="space-y-2.5">
+                    <div className="h-3 w-24 rounded-full skeleton-shimmer" />
+                    <div className="h-6 w-40 rounded-lg skeleton-shimmer" />
+                    <div className="space-y-1.5 pt-1">
+                      <div className="h-3 w-48 max-w-full rounded-full skeleton-shimmer" />
+                      <div className="h-3 w-36 max-w-full rounded-full skeleton-shimmer" />
+                    </div>
+                  </div>
+                  <div className="h-3.5 w-28 rounded-full skeleton-shimmer mt-5" />
+                </div>
+                <div className="w-24 sm:w-28 lg:w-32 aspect-[4/5] shrink-0 rounded-2xl bg-white/80 p-2.5 flex items-center justify-center">
+                  <div className="w-full h-full rounded-xl skeleton-shimmer" />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {onOpenBrands && (
+            <div className="rounded-[26px] bg-white border border-[#E6E2DA] px-6 py-5 sm:px-8 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2.5 flex-1 max-w-xl">
+                <div className="h-3 w-36 rounded-full skeleton-shimmer" />
+                <div className="h-6 w-80 max-w-full rounded-lg skeleton-shimmer" />
+                <div className="h-3.5 w-96 max-w-full rounded-full skeleton-shimmer" />
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-6 shrink-0">
+                <div className="hidden sm:flex items-center gap-2">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="w-20 h-12 rounded-xl skeleton-shimmer"
+                    />
+                  ))}
+                </div>
+                <div className="h-10 w-44 rounded-full skeleton-shimmer" />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section aria-label="Colecciones destacadas" className="py-6 sm:py-10">

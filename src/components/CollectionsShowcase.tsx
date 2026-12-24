@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { useMemo } from 'react';
+import { BRAND_DIRECTORY } from '../data/brands';
 import { FRAGRANCES, type FragranceCategory } from '../data/fragrances';
+import { BrandLogoMark } from './BrandLogoMark';
 import type { CategoryFilter } from './CatalogSection';
 
 interface CollectionMeta {
@@ -46,11 +48,24 @@ const COLLECTIONS: CollectionMeta[] = [
   },
 ];
 
+const FEATURED_BRAND_SLUGS = [
+  'dior',
+  'chanel',
+  'carolina-herrera',
+  'versace',
+  'yves-saint-laurent',
+  'parfums-de-marly',
+];
+
 interface CollectionsShowcaseProps {
   onSelectCategory: (filter: { category?: CategoryFilter; query?: string }) => void;
+  onOpenBrands?: () => void;
 }
 
-export function CollectionsShowcase({ onSelectCategory }: CollectionsShowcaseProps) {
+export function CollectionsShowcase({
+  onSelectCategory,
+  onOpenBrands,
+}: CollectionsShowcaseProps) {
   const imageMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const f of FRAGRANCES) {
@@ -59,9 +74,16 @@ export function CollectionsShowcase({ onSelectCategory }: CollectionsShowcasePro
     return map;
   }, []);
 
+  const previewBrands = useMemo(() => {
+    const bySlug = new Map(BRAND_DIRECTORY.map((b) => [b.slug, b]));
+    return FEATURED_BRAND_SLUGS.map((slug) => bySlug.get(slug)).filter(
+      (entry): entry is NonNullable<typeof entry> => Boolean(entry)
+    );
+  }, []);
+
   return (
     <section aria-label="Colecciones destacadas" className="py-6 sm:py-10">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {COLLECTIONS.map((col) => {
             const imgUrl = imageMap.get(col.featuredId);
@@ -110,6 +132,48 @@ export function CollectionsShowcase({ onSelectCategory }: CollectionsShowcasePro
             );
           })}
         </div>
+
+        {/* Brand Directory Showcase Banner */}
+        {onOpenBrands && (
+          <div className="rounded-[26px] bg-white border border-[#E6E2DA] px-6 py-5 sm:px-8 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_14px_34px_-28px_rgba(21,30,56,0.2)]">
+            <div className="space-y-1.5 max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8D6F3F]">
+                Casas oficiales en colección
+              </p>
+              <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#151E38]">
+                Contamos con {BRAND_DIRECTORY.length} marcas internacionales disponibles
+              </h3>
+              <p className="text-xs sm:text-[13px] text-[#585D6E] leading-relaxed">
+                Explorá cada casa perfumera con su logotipo y descubrí todas las fragancias disponibles clasificadas por marca.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-6 shrink-0">
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex items-center gap-2"
+              >
+                {previewBrands.map((brand) => (
+                  <div
+                    key={brand.slug}
+                    className="w-20 h-12 rounded-xl bg-[#FAF9F6] border border-[#ECE8E1] flex items-center justify-center"
+                  >
+                    <BrandLogoMark brand={brand} />
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenBrands}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#202B50] hover:bg-[#151E38] text-white text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer"
+              >
+                <span>Ver nuestras marcas</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

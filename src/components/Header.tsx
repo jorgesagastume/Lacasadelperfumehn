@@ -52,10 +52,10 @@ export function Header({
     <div className="sticky top-0 z-40">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-3">
         <header
-          className={`relative overflow-hidden rounded-full px-4 sm:px-6 h-[62px] sm:h-[66px] flex items-center justify-between gap-6 border transition-[background-color,box-shadow,border-color] duration-250 ${
+          className={`relative overflow-visible rounded-full px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-6 border transition-[background-color,box-shadow,border-color] duration-250 ${
             scrolled
               ? 'bg-white/98 border-[#DDD7CB] shadow-[0_14px_34px_-18px_rgba(21,30,56,0.28)]'
-              : 'bg-white/92 border-[#E6E2DA] shadow-[0_8px_24px_-18px_rgba(21,30,56,0.16)]'
+              : 'bg-white/94 border-[#E6E2DA] shadow-[0_8px_24px_-18px_rgba(21,30,56,0.16)]'
           }`}
         >
           <button
@@ -67,7 +67,7 @@ export function Header({
             <img
               src={BRAND_LOGO_NAVY_URL}
               alt="La Casa del Perfume"
-              className="h-[44px] sm:h-[50px] w-auto object-contain block"
+              className="h-[54px] sm:h-[62px] w-auto object-contain block"
             />
           </button>
 
@@ -114,37 +114,34 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`Abrir mi pedido (${cartCount} fragancias)`}
-              className="group inline-flex items-center gap-2 pl-2.5 pr-3 h-9 text-xs font-medium text-[#202B50] border border-[#E2E0DC] hover:border-[#202B50]/45 bg-[#FAF9F6] hover:bg-white transition-colors rounded-full whitespace-nowrap shrink-0 cursor-pointer"
+              className="group relative inline-flex items-center justify-center w-10 h-10 text-[#202B50] border border-[#E2E0DC] hover:border-[#202B50]/45 bg-[#FAF9F6] hover:bg-white transition-colors rounded-full shrink-0 cursor-pointer"
             >
               <svg
                 viewBox="0 0 20 20"
                 fill="none"
                 aria-hidden="true"
-                className="w-[15px] h-[15px] text-[#202B50] transition-transform duration-200 group-hover:-translate-y-px"
+                className="w-[17px] h-[17px] text-[#202B50] transition-transform duration-200 group-hover:-translate-y-px"
               >
                 <path
                   d="M4.5 7.25H15.5L14.65 15.6C14.57 16.4 13.9 17 13.1 17H6.9C6.1 17 5.43 16.4 5.35 15.6L4.5 7.25Z"
                   stroke="currentColor"
-                  strokeWidth="1.25"
+                  strokeWidth="1.35"
                   strokeLinejoin="round"
                 />
                 <path
                   d="M7.25 7.25V5.75C7.25 4.23 8.48 3 10 3C11.52 3 12.75 4.23 12.75 5.75V7.25"
                   stroke="currentColor"
-                  strokeWidth="1.25"
+                  strokeWidth="1.35"
                   strokeLinecap="round"
                 />
               </svg>
-              <span>Pedido</span>
-              {cartCount > 0 ? (
+              {cartCount > 0 && (
                 <span
                   key={bumpKey}
-                  className="min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-[#202B50] text-white text-[10px] font-semibold tabular-nums leading-none animate-[badgeBump_280ms_cubic-bezier(0.16,1,0.3,1)]"
+                  className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-[#202B50] text-white text-[10px] font-semibold tabular-nums leading-none ring-2 ring-white animate-[badgeBump_280ms_cubic-bezier(0.16,1,0.3,1)]"
                 >
                   {cartCount}
                 </span>
-              ) : (
-                <span className="text-[11px] text-[#585D6E] tabular-nums">0</span>
               )}
             </button>
 

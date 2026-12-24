@@ -1,19 +1,24 @@
 import {
   ArrowRight,
+  Briefcase,
   Gift,
   Heart,
+  Minus,
   Moon,
   Plus,
-  Minus,
   Sparkles,
   Sun,
-  Briefcase,
   Wind,
 } from 'lucide-react';
 import { useMemo, useState, type ComponentType } from 'react';
 import { formatLempiras } from '../config/contact';
 import { FRAGRANCES, type Fragrance } from '../data/fragrances';
 import type { CategoryFilter } from './CatalogSection';
+
+interface CuratedPick {
+  id: string;
+  reason: string;
+}
 
 interface ScentMood {
   id: string;
@@ -22,70 +27,255 @@ interface ScentMood {
   icon: ComponentType<{ className?: string }>;
   filterQuery: { category?: CategoryFilter; query?: string };
   ctaLabel: string;
-  matchIds: string[];
-  keywords: string[];
+  picks: CuratedPick[];
 }
 
 const SCENT_MOODS: ScentMood[] = [
   {
     id: 'noche',
     label: 'Citas y noche',
-    tagline: 'Aromas intensos y envolventes para dejar impresión cuando cae el sol.',
+    tagline:
+      'Fragancias de mayor densidad cálida (vainilla, ámbar, miel, tabaco y maderas) pensadas para brillar de noche.',
     icon: Moon,
     filterQuery: { query: 'vainilla' },
     ctaLabel: 'Ver más aromas intensos',
-    matchIds: ['6291108737194', '6290171002338', '3700578502223'],
-    keywords: ['vainilla', 'ámbar', 'oud', 'canela', 'especiada'],
+    picks: [
+      {
+        id: '6291108737194', // Lattafa Khamrah
+        reason:
+          'Canela especiada, dátiles y vainilla con estela amplia que aguanta toda una salida nocturna.',
+      },
+      {
+        id: '6290171002338', // Afnan 9 PM
+        reason:
+          'Manzana dulce, flor de naranjo y fondo ámbar-vainilla juvenil creado para atraer cumplidos de noche.',
+      },
+      {
+        id: '8435415076937', // Jean Paul Gaultier Le Male Elixir
+        reason:
+          'Miel dorada, lavanda y vainilla concentrada en Parfum para citas cercanas de alto impacto.',
+      },
+      {
+        id: '8411061026342', // Carolina Herrera Good Girl
+        reason:
+          'Almendra, nardos cremosos y haba tonka en un contraste nocturno femenino elegante y seductor.',
+      },
+      {
+        id: '3614273790840', // Valentino Donna Born In Roma Intense
+        reason:
+          'Vainilla Bourbon profunda con jazmín luminoso y benjuí cálido ideal para cenas y eventos.',
+      },
+      {
+        id: '8033488155070', // Xerjoff Naxos
+        reason:
+          'Miel artesanal, lavanda y hojas de tabaco que proyectan presencia refinada e inolvidable.',
+      },
+    ],
   },
   {
     id: 'diario',
     label: 'Uso diario',
-    tagline: 'Versátiles, limpios y fáciles de llevar de la mañana a la tarde.',
+    tagline:
+      'Equilibrio pulcro entre cítricos, maderas suaves y lavanda para acompañarte de oficina a tardes casuales sin fatigar.',
     icon: Briefcase,
     filterQuery: { category: 'Diseñador' },
     ctaLabel: 'Ver favoritos de diseñador',
-    matchIds: ['3348901368247', '8011003825745', '031655531908'],
-    keywords: ['fougère', 'bergamota', 'lavanda', 'acuática'],
+    picks: [
+      {
+        id: '3348901368247', // Dior Sauvage
+        reason:
+          'Bergamota limpia, pimienta de Sichuan y ambroxan versátil que rinde bien en cualquier entorno.',
+      },
+      {
+        id: '3145891070088', // Chanel Bleu de Chanel EDP
+        reason:
+          'Toronja, jengibre e incienso amaderado con elegancia sobria perfecta para trabajo y reuniones.',
+      },
+      {
+        id: '3614273852814', // YSL MYSLF
+        reason:
+          'Bergamota de Calabria y flor de naranjo con acabado limpio, moderno y muy fácil de llevar.',
+      },
+      {
+        id: '8057971188192', // Dolce & Gabbana Light Blue
+        reason:
+          'Limón siciliano, bambú y cedro ligero que mantiene sensación recién bañada todo el día.',
+      },
+      {
+        id: '8011003993826', // Versace Bright Crystal
+        reason:
+          'Yuzu cítrico, peonía fresca y almizcle suave diseñado para un uso cotidiano delicado.',
+      },
+      {
+        id: '088300107407', // Calvin Klein CK One
+        reason:
+          'Limón chispeante, lirio y acordes verdes unisex ligeros e infalibles para cada mañana.',
+      },
+    ],
   },
   {
     id: 'regalo',
     label: 'Para regalar',
-    tagline: 'Opciones seguras que encantan a primera atomización, listas con bolsa.',
+    tagline:
+      'Íconos de altísima aceptación olfativa y frascos memorables con empaque de regalo incluido para acertar sin riesgo.',
     icon: Gift,
     filterQuery: { category: 'Árabes' },
     ctaLabel: 'Ver más ideas de regalo',
-    matchIds: ['6291108730515', '3700578501998', '6290362346531'],
-    keywords: ['floral', 'vainilla', 'rosa', 'frutal'],
+    picks: [
+      {
+        id: '6291108730515', // Lattafa Yara
+        reason:
+          'Flores suaves, frutas tropicales y vainilla cremosa: el favorito femenino más seguro para obsequiar.',
+      },
+      {
+        id: '3605533286555', // Lancôme La Vie Est Belle
+        reason:
+          'Iris empolvado, grosella negra y praliné dulce reconocido por generaciones como detalle clásico.',
+      },
+      {
+        id: '8411061124802', // Carolina Herrera Very Good Girl
+        reason:
+          'Lichi jugoso, rosa roja y vainilla en un frasco emblemático que enamora desde que se abre.',
+      },
+      {
+        id: '8011003809219', // Versace Eros
+        reason:
+          'Menta refrescante, manzana y vainilla de Madagascar que gusta al instante a casi cualquier edad.',
+      },
+      {
+        id: '6291108737194', // Lattafa Khamrah
+        reason:
+          'Frasco de cristal tallado tipo licorera y aroma acogedor de canela y vainilla que siempre sorprende.',
+      },
+      {
+        id: '3700578502322', // Parfums de Marly Layton
+        reason:
+          'Manzana especiada, cardamomo y vainilla noble para un regalo de lujo difícil de igualar.',
+      },
+    ],
   },
   {
     id: 'fresco',
     label: 'Fresco y limpio',
-    tagline: 'Cítricos, acuáticos y ligeros ideales para el clima cálido de Honduras.',
+    tagline:
+      'Salida cítrica, brisas marinas y maderas claras formuladas para rendir sin empalagar en el calor de Honduras.',
     icon: Wind,
     filterQuery: { query: 'bergamota' },
     ctaLabel: 'Explorar aromas frescos',
-    matchIds: ['031655531908', '3661163904016', '8011003825745'],
-    keywords: ['acuática', 'cítrico', 'limón', 'bergamota'],
+    picks: [
+      {
+        id: '3614272865235', // Acqua di Gio Profondo EDP
+        reason:
+          'Notas marinas salinas, romero y minerales que dan frescura profunda incluso bajo clima cálido.',
+      },
+      {
+        id: '614514331026', // Rasasi Hawas For Him
+        reason:
+          'Manzana crujiente, acordes acuáticos y ámbar gris con fijación notable pese a su perfil fresco.',
+      },
+      {
+        id: '031655531908', // Nautica Voyage
+        reason:
+          'Hojas verdes, flor de loto y almizcle acuoso tan ligero como una camisa blanca recién planchada.',
+      },
+      {
+        id: '3605521172525', // Acqua Di Gioia
+        reason:
+          'Limón de Amalfi, menta triturada y jazmín de agua con sensación cristalina de aire libre.',
+      },
+      {
+        id: '8057971180370', // D&G Light Blue pour Homme
+        reason:
+          'Toronja mediterránea, romero y almizcle limpio ideal para tardes húmedas o escapadas de fin de semana.',
+      },
+      {
+        id: '3760265190485', // Mancera Cedrat Boise
+        reason:
+          'Limón siciliano chispeante sobre frutas y cedro seco que combina frescura con duración nicho.',
+      },
+    ],
   },
   {
     id: 'dulce',
     label: 'Dulce y adictivo',
-    tagline: 'Notas cremosas de vainilla, caramelo y café que despiertan cumplidos.',
+    tagline:
+      'Acordes gourmand reales de caramelo, café, praliné, vainilla Bourbon y frutos rojos que despiertan cumplidos.',
     icon: Sun,
     filterQuery: { query: 'caramelo' },
     ctaLabel: 'Ver más perfumes dulces',
-    matchIds: ['6291108737194', '6291108730515', '6290362346531'],
-    keywords: ['caramelo', 'praliné', 'vainilla', 'dulce', 'café'],
+    picks: [
+      {
+        id: '6290360593661', // Lattafa Khamrah Qahwa
+        reason:
+          'Canela tibia, praliné tostado y café árabe cremoso con dulzor especiado muy adictivo.',
+      },
+      {
+        id: '6290362346531', // Lattafa Yara Elixir
+        reason:
+          'Fresa acaramelada, flores blancas y vainilla densa pensada para amantes de los aromas golosos.',
+      },
+      {
+        id: '6290360599168', // Lattafa Yara Candy
+        reason:
+          'Grosella negra y caramelo de fresa sobre vainilla suave con vibra alegre y juvenil.',
+      },
+      {
+        id: '6294015149371', // Armaf Odyssey Mandarin Sky
+        reason:
+          'Mandarina dulce fundida en caramelo tostado y haba tonka con gran proyección masculina.',
+      },
+      {
+        id: '3700578504364', // Parfums de Marly Althair
+        reason:
+          'Vainilla Bourbon cremosa realzada con canela y praliné en un gourmand refinado cero empalagoso.',
+      },
+      {
+        id: '3700578502407', // Parfums de Marly Oriana
+        reason:
+          'Mandarina dulce, flor de azahar y malvavisco batido de acabado esponjoso y femenino.',
+      },
+    ],
   },
   {
     id: 'exclusivo',
     label: 'Sello único',
-    tagline: 'Alta perfumería para destacar con una firma distinta en cualquier lugar.',
+    tagline:
+      'Alta perfumería de nicho y composiciones poco comunes para quienes buscan una firma olfativa difícil de repetir.',
     icon: Sparkles,
     filterQuery: { category: 'Nicho' },
     ctaLabel: 'Ver colección de nicho',
-    matchIds: ['3700578502322', '3700578501998', '3508440004185'],
-    keywords: ['oriental', 'oud', 'rosa', 'almizcle'],
+    picks: [
+      {
+        id: '3700578501998', // Parfums de Marly Delina
+        reason:
+          'Lichi ácido, rosa turca e incienso sobre cachemira que crea una estela floral inconfundible.',
+      },
+      {
+        id: '3700578502223', // Parfums de Marly Layton Exclusif
+        reason:
+          'Almendra amarga, café y oud laosiano con carácter oscuro y elegante para coleccionistas.',
+      },
+      {
+        id: '3508441104662', // Creed Aventus For Her
+        reason:
+          'Manzana verde, sándalo y grosella negra en un chipre frutal femenino con carácter de liderazgo.',
+      },
+      {
+        id: '8054320902584', // Xerjoff Erba Pura
+        reason:
+          'Cítricos mediterráneos y frutas maduras sellados en almizcle blanco de fijación extraordinaria.',
+      },
+      {
+        id: '3508440004185', // Creed Eladaria
+        reason:
+          'Pimienta rosa y trío de rosas nobles sobre madera de cachemira para una firma floral etérea.',
+      },
+      {
+        id: '6085010044712', // Armaf Club de Nuit Intense Man
+        reason:
+          'Limón intenso, abedul ahumado y almizcle amaderado reconocido mundialmente por su carácter firme.',
+      },
+    ],
   },
 ];
 
@@ -115,23 +305,18 @@ export function ScentFinder({
 
   const recommendations = useMemo(() => {
     const byId = new Map(FRAGRANCES.map((f) => [f.id, f]));
-    const picked: Fragrance[] = [];
-    for (const id of activeMood.matchIds) {
-      const match = byId.get(id);
-      if (match) picked.push(match);
-    }
-    if (picked.length < 3) {
-      for (const f of FRAGRANCES) {
-        if (picked.some((item) => item.id === f.id)) continue;
-        const text = `${f.family ?? ''} ${f.description} ${f.notes?.top ?? ''} ${f.notes?.heart ?? ''} ${f.notes?.base ?? ''}`.toLowerCase();
-        if (activeMood.keywords.some((kw) => text.includes(kw))) {
-          picked.push(f);
-          if (picked.length === 3) break;
-        }
-      }
-    }
-    return picked;
+    return activeMood.picks
+      .map((pick) => {
+        const fragrance = byId.get(pick.id);
+        return fragrance ? { fragrance, reason: pick.reason } : null;
+      })
+      .filter((entry): entry is { fragrance: Fragrance; reason: string } => Boolean(entry));
   }, [activeMood]);
+
+  const orderedFragrances = useMemo(
+    () => recommendations.map((entry) => entry.fragrance),
+    [recommendations]
+  );
 
   return (
     <section
@@ -143,13 +328,13 @@ export function ScentFinder({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 border-b border-[#EFECE6]">
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8D6F3F]">
-                Encontrá tu estilo
+                Curaduría con fundamento
               </p>
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-[-0.025em] text-[#151E38] mt-1.5 balance">
                 ¿Para qué momento buscás tu perfume?
               </h2>
               <p className="text-sm text-[#585D6E] mt-2 leading-relaxed">
-                Elegí una ocasión y mirá recomendaciones listas para pedir hoy mismo.
+                Cada selección reúne 6 fragancias elegidas por sus notas, concentración y ocasión real de uso.
               </p>
             </div>
 
@@ -196,85 +381,95 @@ export function ScentFinder({
             {activeMood.tagline}
           </p>
 
-          {/* Curated matching trio */}
+          {/* 6 grounded recommendations per occasion */}
           <div
             key={`recs-${activeMood.id}`}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
           >
-            {recommendations.map((fragrance, idx) => {
+            {recommendations.map(({ fragrance, reason }, idx) => {
               const qty = cartQuantities[fragrance.id] ?? 0;
               const isFav = favoriteIds.has(fragrance.id);
               return (
                 <article
                   key={fragrance.id}
-                  style={{ animationDelay: `${idx * 55}ms` }}
-                  className="group bg-[#FAF9F6] border border-[#E6E2DA] hover:border-[#C4AD80] rounded-[24px] p-5 flex flex-col justify-between gap-5 transition-[transform,border-color,box-shadow] duration-250 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(21,30,56,0.2)] animate-[gridItemIn_320ms_cubic-bezier(0.16,1,0.3,1)_both]"
+                  style={{ animationDelay: `${idx * 45}ms` }}
+                  className="group bg-[#FAF9F6] border border-[#E6E2DA] hover:border-[#C4AD80] rounded-[24px] p-5 flex flex-col justify-between gap-4 transition-[transform,border-color,box-shadow] duration-250 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(21,30,56,0.2)] animate-[gridItemIn_320ms_cubic-bezier(0.16,1,0.3,1)_both]"
                 >
-                  <div className="flex items-start gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onOpenDetails(fragrance, recommendations)}
-                      aria-label={`Ver detalles de ${fragrance.fullTitle}`}
-                      className="w-24 sm:w-28 aspect-square rounded-2xl bg-white border border-[#ECE8E1] p-2.5 flex items-center justify-center shrink-0 cursor-pointer"
-                    >
-                      <img
-                        src={fragrance.imageUrl}
-                        alt={fragrance.fullTitle}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]"
-                      />
-                    </button>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="text-[11px] font-medium text-[#8D6F3F] truncate">
-                          {fragrance.brand}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => onToggleFavorite(fragrance.id)}
-                          aria-label={
-                            isFav
-                              ? `Quitar ${fragrance.fullTitle} de favoritos`
-                              : `Guardar ${fragrance.fullTitle} en favoritos`
-                          }
-                          aria-pressed={isFav}
-                          className={`p-1 -m-1 rounded-full transition-colors cursor-pointer ${
-                            isFav
-                              ? 'text-[#B84C65]'
-                              : 'text-[#6B7080]/70 hover:text-[#202B50]'
-                          }`}
-                        >
-                          <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
-                        </button>
-                      </div>
-
+                  <div className="space-y-3.5">
+                    <div className="flex items-start gap-4">
                       <button
                         type="button"
-                        onClick={() => onOpenDetails(fragrance, recommendations)}
-                        className="text-left cursor-pointer w-full"
+                        onClick={() => onOpenDetails(fragrance, orderedFragrances)}
+                        aria-label={`Ver detalles de ${fragrance.fullTitle}`}
+                        className="w-24 aspect-square rounded-2xl bg-white border border-[#ECE8E1] p-2.5 flex items-center justify-center shrink-0 cursor-pointer"
                       >
-                        <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#151E38] group-hover:text-[#8D6F3F] transition-colors mt-0.5 line-clamp-2 leading-snug">
-                          {fragrance.name}
-                        </h3>
+                        <img
+                          src={fragrance.imageUrl}
+                          alt={fragrance.fullTitle}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]"
+                        />
                       </button>
 
-                      <p className="text-xs text-[#585D6E] mt-1.5 line-clamp-2 leading-relaxed">
-                        {fragrance.family ?? fragrance.description}
-                      </p>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="text-[11px] font-medium text-[#8D6F3F] truncate">
+                            {fragrance.brand} · {fragrance.gender}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => onToggleFavorite(fragrance.id)}
+                            aria-label={
+                              isFav
+                                ? `Quitar ${fragrance.fullTitle} de favoritos`
+                                : `Guardar ${fragrance.fullTitle} en favoritos`
+                            }
+                            aria-pressed={isFav}
+                            className={`p-1 -m-1 rounded-full transition-colors cursor-pointer ${
+                              isFav
+                                ? 'text-[#B84C65]'
+                                : 'text-[#6B7080]/70 hover:text-[#202B50]'
+                            }`}
+                          >
+                            <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onOpenDetails(fragrance, orderedFragrances)}
+                          className="text-left cursor-pointer w-full"
+                        >
+                          <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#151E38] group-hover:text-[#8D6F3F] transition-colors mt-0.5 line-clamp-2 leading-snug">
+                            {fragrance.name}
+                          </h3>
+                        </button>
+
+                        <p className="text-[11px] text-[#6B7080] mt-1">
+                          {fragrance.volumeMl} ml · {fragrance.concentration}
+                        </p>
+                      </div>
                     </div>
+
+                    <p className="text-xs text-[#444A5B] leading-relaxed border-l-2 border-[#C4AD80]/60 pl-3">
+                      {reason}
+                    </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E6E2DA]/80 flex items-center justify-between gap-3">
+                  <div className="pt-3.5 border-t border-[#E6E2DA]/80 flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-[11px] text-[#6B7080]">
-                        {fragrance.volumeMl} ml · {fragrance.concentration}
-                      </p>
-                      <p className="text-base font-semibold text-[#151E38] tabular-nums">
+                      <p className="text-base font-semibold text-[#151E38] tabular-nums leading-tight">
                         {formatLempiras(fragrance.price)}
                       </p>
+                      <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-[#585D6E]">
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 rounded-full bg-[#C4AD80] shrink-0"
+                        />
+                        <span>Consultar existencia</span>
+                      </span>
                     </div>
 
                     {qty > 0 ? (

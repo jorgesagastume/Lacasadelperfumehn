@@ -4,25 +4,20 @@ import {
   Truck,
 } from 'lucide-react';
 import { buildWhatsAppGeneralUrl } from '../config/contact';
-import { HERO_IMAGE_URL } from '../data/fragrances';
+import { HeroPerfume3D } from './HeroPerfume3D';
 
 export function EditorialHero() {
   return (
     <section id="inicio" className="pt-4 pb-6 sm:pt-6 sm:pb-8">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-4">
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#151E38] min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] flex items-end lg:items-center shadow-[0_28px_70px_-34px_rgba(21,30,56,0.42)]">
-          {/* Editorial perfume photography */}
-          <img
-            src={HERO_IMAGE_URL}
-            alt="Frasco de perfume oscuro con detalles dorados rodeado de ámbar e incienso"
-            fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-[68%_center]"
-          />
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-black min-h-[650px] sm:min-h-[520px] lg:min-h-[560px] flex items-end sm:items-center shadow-[0_28px_70px_-34px_rgba(0,0,0,0.62)]">
+          {/* Interactive rotating 3D perfume bottle */}
+          <HeroPerfume3D />
 
-          {/* Directional midnight-navy gradient for razor-sharp text contrast */}
+          {/* Directional pure-black gradient keeping text razor-sharp and metallic bottle open */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#151E38] via-[#151E38]/76 to-[#151E38]/28 lg:bg-gradient-to-r lg:from-[#151E38]/96 lg:via-[#151E38]/76 lg:to-[#151E38]/12"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/72 via-42% to-transparent sm:bg-gradient-to-r sm:from-black/94 sm:via-black/48 sm:via-50% sm:to-transparent"
           />
 
           {/* Subtle champagne rim highlight */}
@@ -31,8 +26,8 @@ export function EditorialHero() {
             className="pointer-events-none absolute inset-0 rounded-[28px] sm:rounded-[36px] ring-1 ring-inset ring-white/10"
           />
 
-          <div className="relative z-10 w-full px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
-            <div className="max-w-xl space-y-5 sm:space-y-6 animate-[carouselFadeIn_420ms_ease-out]">
+          <div className="pointer-events-none relative z-10 w-full px-6 pb-9 pt-72 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+            <div className="pointer-events-auto max-w-md sm:max-w-[360px] lg:max-w-[465px] space-y-5 sm:space-y-6 animate-[carouselFadeIn_420ms_ease-out]">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C4AD80]">
                 PERFUMERÍA SELECTA · HONDURAS
               </p>

@@ -339,7 +339,10 @@ export default function App() {
         ) : (
           <>
             <EditorialHero />
-            <CollectionsShowcase onSelectCategory={handleQuickExplore} />
+            <CollectionsShowcase
+              onSelectCategory={handleQuickExplore}
+              onOpenBrands={() => navigateTo('brands')}
+            />
             <ScentFinder
               cartQuantities={cartQuantities}
               favoriteIds={favoriteIds}

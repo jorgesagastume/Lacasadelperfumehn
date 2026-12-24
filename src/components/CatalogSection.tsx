@@ -526,11 +526,11 @@ export function CatalogSection({
           </div>
         )}
 
-        {/* Smart Windowed 19-Page Pagination + 1-Tap Jump Selector */}
+        {/* Smart Windowed 19-Page Pagination */}
         {totalPages > 1 && (
           <nav
             aria-label="Paginación del catálogo"
-            className="mt-14 pt-8 border-t border-[#E6E2DA] flex flex-col sm:flex-row items-center justify-between gap-4"
+            className="mt-14 pt-8 border-t border-[#E6E2DA] flex items-center justify-center gap-4"
           >
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
@@ -581,22 +581,6 @@ export function CatalogSection({
                 <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
-
-            <label className="inline-flex items-center gap-2 text-xs text-[#585D6E]">
-              <span>Ir a pág.</span>
-              <select
-                value={safePage}
-                onChange={(e) => handlePageChange(Number(e.target.value))}
-                aria-label="Saltar a página"
-                className="h-9 pl-3 pr-7 bg-white border border-[#E2E0DC] rounded-full text-xs font-medium text-[#202B50] tabular-nums focus:border-[#8D6F3F] focus:outline-none cursor-pointer"
-              >
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                  <option key={p} value={p}>
-                    Página {p}
-                  </option>
-                ))}
-              </select>
-            </label>
           </nav>
         )}
       </div>

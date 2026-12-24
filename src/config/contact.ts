@@ -2,8 +2,8 @@ export const STORE_CONTACT = {
   brandName: 'La Casa del Perfume',
   whatsappDisplay: '+504 9533-4055',
   whatsappDigits: '50495334055',
-  instagramHandle: '@lacasadelperfumehn',
-  instagramUrl: 'https://www.instagram.com/lacasadelperfumehn/',
+  instagramHandle: '@lacasadelperfume_hn',
+  instagramUrl: 'https://www.instagram.com/lacasadelperfume_hn?avpt=MTI1bDgwcXhrNmN0cw==',
   country: 'Honduras',
   lastUpdated: '19 de diciembre de 2026',
 } as const;

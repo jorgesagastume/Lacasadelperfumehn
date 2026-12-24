@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 interface IconProps {
   className?: string;
 }
@@ -16,20 +18,37 @@ export function WhatsAppIcon({ className = 'w-4 h-4' }: IconProps) {
 }
 
 export function InstagramIcon({ className = 'w-4 h-4' }: IconProps) {
+  const gradId = useId().replace(/:/g, '');
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FCAF45" />
+          <stop offset="32%" stopColor="#F77737" />
+          <stop offset="62%" stopColor="#E1306C" />
+          <stop offset="86%" stopColor="#C13584" />
+          <stop offset="100%" stopColor="#833AB4" />
+        </linearGradient>
+      </defs>
+      <rect
+        x="2"
+        y="2"
+        width="20"
+        height="20"
+        rx="5.5"
+        ry="5.5"
+        stroke={`url(#${gradId})`}
+      />
+      <circle cx="12" cy="12" r="4.1" stroke={`url(#${gradId})`} />
+      <circle cx="17.4" cy="6.6" r="1.15" fill={`url(#${gradId})`} stroke="none" />
     </svg>
   );
 }

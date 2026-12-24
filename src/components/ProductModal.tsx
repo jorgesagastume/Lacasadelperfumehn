@@ -189,9 +189,13 @@ export function ProductModal({
             <p className="mt-4 text-2xl font-semibold text-[#202B50] tabular-nums">
               {formatLempiras(fragrance.price)}
             </p>
-            <p className="text-xs text-[#585D6E] mt-1">
-              Precio en lempiras sujeto a confirmación de existencia. Incluye bolsa de presentación.
-            </p>
+            <div className="mt-1.5 flex items-center gap-2 text-xs text-[#585D6E]">
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full bg-[#C4AD80] shrink-0"
+              />
+              <span>Consultar existencia · Incluye bolsa de presentación</span>
+            </div>
 
             <div className="mt-5 pt-5 border-t border-[#E2E0DC]">
               {fragrance.family && (

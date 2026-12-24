@@ -106,9 +106,18 @@ export function ProductCard({
         </p>
 
         <div className="mt-4 pt-3.5 border-t border-[#E2E0DC]/90 flex items-center justify-between gap-3">
-          <span className="text-[17px] font-semibold text-[#202B50] tabular-nums">
-            {formatLempiras(fragrance.price)}
-          </span>
+          <div className="min-w-0">
+            <span className="block text-[17px] font-semibold text-[#202B50] tabular-nums leading-tight">
+              {formatLempiras(fragrance.price)}
+            </span>
+            <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-[#585D6E]">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#C4AD80] shrink-0"
+              />
+              <span>Consultar existencia</span>
+            </span>
+          </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
             <a

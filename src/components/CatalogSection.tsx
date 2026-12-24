@@ -82,7 +82,7 @@ export function CatalogSection({
   const [isGridLoading, setIsGridLoading] = useState(true);
   const gridTimerRef = useRef<number | null>(null);
 
-  const triggerGridSkeleton = (durationMs = 160) => {
+  const triggerGridSkeleton = (durationMs = 120) => {
     setIsGridLoading(true);
     if (gridTimerRef.current !== null) {
       window.clearTimeout(gridTimerRef.current);
@@ -95,7 +95,7 @@ export function CatalogSection({
   useEffect(() => {
     gridTimerRef.current = window.setTimeout(() => {
       setIsGridLoading(false);
-    }, 220);
+    }, 160);
     return () => {
       if (gridTimerRef.current !== null) {
         window.clearTimeout(gridTimerRef.current);

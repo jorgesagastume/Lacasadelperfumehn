@@ -86,7 +86,7 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsInitialLoading(false), 450);
+    const timer = window.setTimeout(() => setIsInitialLoading(false), 260);
     return () => window.clearTimeout(timer);
   }, []);
 

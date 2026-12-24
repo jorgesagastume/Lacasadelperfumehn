@@ -47,7 +47,7 @@ export function ProductModal({
     } else {
       setImageLoaded(false);
     }
-    const timer = window.setTimeout(() => setIsTextLoading(false), 180);
+    const timer = window.setTimeout(() => setIsTextLoading(false), 130);
     return () => window.clearTimeout(timer);
   }, [fragrance?.id, fragrance?.imageUrl]);
 

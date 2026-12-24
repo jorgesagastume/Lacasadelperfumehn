@@ -155,11 +155,11 @@
   background: linear-gradient(
     105deg,
     transparent 18%,
-    rgba(255, 255, 255, 0.75) 45%,
-    rgba(196, 173, 128, 0.2) 54%,
+    rgba(255, 255, 255, 0.78) 45%,
+    rgba(196, 173, 128, 0.22) 54%,
     transparent 82%
   );
-  animation: skeletonShimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: skeletonShimmer 0.9s cubic-bezier(0.35, 0, 0.2, 1) infinite;
 }
 
 .skeleton-shimmer-dark {
@@ -176,10 +176,10 @@
   background: linear-gradient(
     105deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.09) 46%,
-    rgba(196, 173, 128, 0.16) 54%,
+    rgba(255, 255, 255, 0.1) 46%,
+    rgba(196, 173, 128, 0.18) 54%,
     transparent 80%
   );
-  animation: skeletonShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: skeletonShimmer 0.95s cubic-bezier(0.35, 0, 0.2, 1) infinite;
 }
 

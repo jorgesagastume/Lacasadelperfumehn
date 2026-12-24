@@ -355,7 +355,7 @@ export function ScentFinder({
     }
     moodTimerRef.current = window.setTimeout(() => {
       setIsSwitchingMood(false);
-    }, 160);
+    }, 120);
   };
 
   const activeMood =

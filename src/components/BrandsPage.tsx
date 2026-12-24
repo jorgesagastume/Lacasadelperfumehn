@@ -165,7 +165,7 @@ export function BrandsPage({
   const dirTimerRef = useRef<number | null>(null);
   const brandGridTimerRef = useRef<number | null>(null);
 
-  const triggerDirectorySkeleton = (durationMs = 150) => {
+  const triggerDirectorySkeleton = (durationMs = 120) => {
     setIsDirectoryLoading(true);
     if (dirTimerRef.current !== null) {
       window.clearTimeout(dirTimerRef.current);
@@ -175,7 +175,7 @@ export function BrandsPage({
     }, durationMs);
   };
 
-  const triggerBrandGridSkeleton = (durationMs = 150) => {
+  const triggerBrandGridSkeleton = (durationMs = 120) => {
     setIsBrandGridLoading(true);
     if (brandGridTimerRef.current !== null) {
       window.clearTimeout(brandGridTimerRef.current);
@@ -200,7 +200,7 @@ export function BrandsPage({
   useEffect(() => {
     if (!selectedBrandSlug) {
       setIsTransitioning(false);
-      triggerDirectorySkeleton(180);
+      triggerDirectorySkeleton(130);
       return;
     }
     setIsDirectoryLoading(false);
@@ -210,7 +210,7 @@ export function BrandsPage({
     setSortBy('featured');
     setIsBrandGridLoading(false);
     setIsTransitioning(true);
-    const timer = window.setTimeout(() => setIsTransitioning(false), 180);
+    const timer = window.setTimeout(() => setIsTransitioning(false), 130);
     return () => window.clearTimeout(timer);
   }, [selectedBrandSlug]);
 

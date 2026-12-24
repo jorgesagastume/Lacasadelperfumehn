@@ -12,7 +12,7 @@ interface EditorialHeroProps {
 
 export function EditorialHero({ isLoading = false }: EditorialHeroProps) {
   return (
-    <section id="inicio" className="pt-4 pb-6 sm:pt-6 sm:pb-8">
+    <section id="inicio" className="pt-2 pb-6 sm:pt-4 sm:pb-8">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-4">
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-black min-h-[650px] sm:min-h-[520px] lg:min-h-[560px] flex items-end sm:items-center shadow-[0_28px_70px_-34px_rgba(0,0,0,0.62)]">
           {/* Interactive rotating 3D perfume bottle */}
